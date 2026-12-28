@@ -1,0 +1,19 @@
+{
+  "name": "ideas.conanyi.com",
+  "version": "1.0.0",
+  "description": "Discoveries by Conan Yi",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs",
+    "start": "npm run build && python3 -m http.server 4088 -b 127.0.0.1 -d dist"
+  },
+  "type": "module",
+  "homepage": "https://ideas.conanyi.com",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.1",
+    "markdown-it": "^15.2.2",
+    "yaml": "^2.9.1"
+  },
+  "private": true
+}
