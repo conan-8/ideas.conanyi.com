@@ -68,6 +68,7 @@ header h1{font-size:clamp(54px,6.2vw,82px);margin:24px 0 10px;line-height:.99;te
 .prose h3{font:600 .8em DM,sans-serif;margin:1.85em 0 .55em;color:var(--label)}
 .prose a{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 .prose code{font-size:.76em;padding:0 .16em}
+.closing{text-wrap:balance}
 blockquote,.closing{font-size:1.26em;letter-spacing:-.015em;line-height:1.4;font-style:italic}
 blockquote{margin:1.6em 0 1.6em -1em;border-left:3px solid var(--accent);padding-left:1em}
 blockquote cite{display:block;color:var(--muted);font:500 15px/1.5 DM,sans-serif;margin-top:14px}

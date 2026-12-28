@@ -76,10 +76,10 @@ ${date?`<meta property="og:type" content="article"><meta property="article:publi
 <link rel="icon" href="data:,">
 <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.theme==='dark') document.documentElement.dataset.theme='dark'}catch{}</script>
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <script src="/assets/app.js?v=2" defer></script>
-${date?`<link rel="stylesheet" href="/assets/figures.css?v=3">
-<script type="module" src="/assets/figures.js?v=3"></script>`:''}
+${date?`<link rel="stylesheet" href="/assets/figures.css?v=4">
+<script type="module" src="/assets/figures.js?v=4"></script>`:''}
 </head>
 <body><main class="wrap">${content}</main>
 <footer class="wrap"><span>© ${new Date().getUTCFullYear()} Conan Yi</span>${date?'<a href="/">All essays</a>':theme}</footer>

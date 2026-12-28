@@ -133,9 +133,9 @@ for(const id of ['desk','noise']){
     const n=remaining.length
     if(id==='desk'){
       $('.meter span',area).style.width=(4-n)*25+'%'
-      $('output',area).textContent=n?`${n} distraction${n===1?'':'s'} left`:'Just you and the project.'
+      $('output',area).textContent=n?`${n} distraction${n===1?'':'s'} left`:'Just you and question one.'
       $('.objects div',area).classList.toggle('active',n===0)
-      $('.objects div small',area).textContent=n?'Sitting quietly nearby':'Ready to start'
+      $('.objects div small',area).textContent=n?'Question one':'Ready to start'
       buttons.forEach(b=>b.classList.remove('active'))
     }else{
       $('.cloud strong',area).style.filter=`blur(${n*.75}px)`
@@ -166,9 +166,11 @@ for(const id of ['desk','noise']){
 
 const wall=$('#wall')
 if (wall) {
+  const goals=['Fix the timer','Write the essay','Study for the SAT','Go for a run']
   const tasks=[
     ['Write a test that pauses the timer at 12:34','Run it and see 12:38 instead of 12:34','Make one change and rerun the test'],
     ['Write three terrible opening sentences','Read them back and pick one','Write the paragraph that follows it'],
+    ['Try one SAT question without hints','Check the answer and find the first step you missed','Try another with different numbers'],
     ['Put on your running shoes','Stand on the porch looking vaguely athletic','Jog to the end of the block']
   ]
   const checks=$('.checks',wall), bricks=$('.bricks',wall), action=$('.action',wall)
@@ -183,7 +185,7 @@ if (wall) {
   }
   choices(wall,'.choices button',i=>{
     chosen=i+1
-    $('span:last-child',bricks).textContent=all('.choices button',wall)[i].textContent
+    $('span:last-child',bricks).textContent=goals[chosen]
     checks.replaceChildren()
     for(let row=0;row<3;row++){
       for(const col of [0,chosen]){
@@ -281,8 +283,8 @@ if(reward) {
     history=Array.from({length:20},(_,i)=>pose(angle-i*4/radius))
     $('.score',reward).innerHTML=`<span>${human?'Busywork':'Points'} <strong>0</strong></span><span>${human?'Real work':'Race progress'} <strong>0%</strong></span>`
     ;[pointsEl,progressEl]=all('.score strong',reward)
-    caption.textContent=human?'Another task checked off. How much of the essay is written?':original
-    action.textContent=human?'Close the tab':'Break the loop'
+    caption.textContent=human?'You’ve checked on your agents again. How much homework have you done?':original
+    action.textContent=human?'Try question one':'Break the loop'
     pause.hidden=false
     pause.textContent=paused?'Play':'Pause'
     paint()
@@ -300,7 +302,7 @@ if(reward) {
     heading=0
     arrived=true
     pause.hidden=true
-    caption.textContent=human?'The first draft is on the page.':`Across the line. The score stayed at ${points} while progress went from 0 to 100%.`
+    caption.textContent=human?'One question done. Your agents kept working, too.':`Across the line. The score stayed at ${points} while progress went from 0 to 100%.`
   }
   action.onclick=()=>{
     if(escaping) return reset()
