@@ -1,10 +1,6 @@
 # Artwork
 
-The built-in image generation tool created these three original illustrations. The site uses WebP versions.
-
-## [Discoveries](assets/mountains.webp)
-
-A very wide panoramic horizontal 3:1 fine art illustration for a literary journal masthead on PURE WHITE background. A beautiful old detailed black ink copperplate engraving of jagged majestic snow-capped alpine mountain peaks and receding smaller ranges in light atmospheric mist, a few dark tiny pines in the foreground to the far right, a single large graphic flat persimmon vermilion orange sun partially hidden behind the ridge a little left of the tallest summit, and a loose flock of 5 little black flying birds in the white sky at left. Beautiful visible black ink crosshatching, layered depth, delicate stipple shading, authentic antique wood engraving. Balanced asymmetrical scene. High summit right of center. Pale distant low hills extend far to the left. Picture dissolves and feathers delicately to pure white paper along bottom, left and right like an isolated antique book vignette. All around the drawing white negative space, almost filling the width. No sky shading, no border, no letters, no labels, no ground line, no paper texture, no gradients. Monochrome black ink on pure white except for the circular orange sun. Long low panorama. Aspect ratio 3:1.
+The built-in image generation tool created these two original illustrations. The site uses WebP versions.
 
 ## [The Invisible Race](assets/race.webp)
 

@@ -1,4 +1,4 @@
-name: Publish Discoveries
+name: Publish Ideas
 on:
   push:
     branches: [main]

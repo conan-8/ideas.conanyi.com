@@ -1,4 +1,4 @@
-# Discoveries
+# Ideas
 
 [ideas.conanyi.com](https://ideas.conanyi.com) is Conan Yi’s collection of interactive essays.
 

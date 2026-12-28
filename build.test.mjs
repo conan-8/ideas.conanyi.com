@@ -21,6 +21,8 @@ summary: First test
 A **distinctive phrase**.`)
   const home = build()
   assert.doesNotMatch(home,/noindex|\/sample\/|AI-written|When Computers Felt Small/)
+  assert.match(home,/<title>Ideas · Conan Yi<\/title>/)
+  assert.doesNotMatch(home,/undefined\.webp|<section class="hero">[^]*?<img[^]*?<\/section>/)
   assert.match(home,/A &amp; B/)
   assert.equal(existsSync(`${dir}/dist/sample`), false)
   const post = readFileSync(`${dir}/dist/first/index.html`,'utf8')

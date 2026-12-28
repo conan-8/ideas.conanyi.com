@@ -24,7 +24,7 @@ const articles = files(source).map(file => {
   const html = file.endsWith('.html')
   const parts = html ? null : raw.replace(/\r\n/g,'\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
   if (!html && !parts) throw Error(`Check front matter in ${file}`)
-  const {title, summary, cover = 'mountains', date, layout='standalone'} =
+  const {title, summary, cover, date, layout='standalone'} =
     parse(html ? readFileSync(`${source}/${slug}.yml`, 'utf8') : parts[1])
   const standalone = html && layout==='standalone'
   if (html && !['standalone','reader'].includes(layout)) throw Error(`Unknown layout in ${slug}.yml`)
@@ -32,7 +32,7 @@ const articles = files(source).map(file => {
   const body = readingText(standalone ? parseDocument(content) : parseFragment(content)).replace(/\s+/g,' ').trim()
   const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date).toISOString().slice(0,10) === date
   if (![title, summary, body].every(s => typeof s === 'string' && s.trim()) ||
-    !validDate || !/^[a-z0-9-]+$/.test(cover) || !existsSync(`assets/${cover}.webp`))
+    !validDate || (cover != null && (!/^[a-z0-9-]+$/.test(cover) || !existsSync(`assets/${cover}.webp`))))
     throw Error(`Check title, summary, topic, date, cover and body in ${file}`)
   return {slug, title, summary, cover, date, content, standalone, url:`/${slug}/`,
     minutes:Math.ceil(body.split(/\s+/).length/210)}
@@ -46,7 +46,7 @@ for (const name of ['dm-sans','newsreader']) {
   cpSync(`${root}/LICENSE`,`dist/assets/${name}-license.txt`)
   if (name==="newsreader") cpSync(`${root}/files/newsreader-latin-standard-italic.woff2`,"dist/assets/italic.woff2")
 }
-const description = 'Discoveries, a collection of essays by Conan Yi.'
+const description = 'Ideas, a collection of essays by Conan Yi.'
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
 const theme = `<button id="theme" aria-label="Dark mode" aria-pressed="false" title="Switch theme">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -57,8 +57,8 @@ const artAlt = {
   race: 'A man typing at his laptop, reflected in an endless corridor of identical workstations.',
   harness: 'Tiny workers and cranes repair a giant marble head, lowering a missing piece of the brain into place.'
 }
-const picture = a => `<img class="cover" src="/assets/${a.cover}.webp" width="1200" height="600" alt="${esc(artAlt[a.cover] || '')}">`
-function layout(content, {title='Discoveries', summary=description, url='/', cover='mountains', date}={}) {
+const picture = a => !a.cover ? '' : `<img class="cover" src="/assets/${a.cover}.webp" width="1200" height="600" alt="${esc(artAlt[a.cover] || '')}">`
+function layout(content, {title='Ideas', summary=description, url='/', cover, date}={}) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -68,14 +68,15 @@ function layout(content, {title='Discoveries', summary=description, url='/', cov
 <meta name="description" content="${esc(summary)}">
 <meta property="og:title" content="${esc(title)} · Conan Yi">
 <meta property="og:description" content="${esc(summary)}">
-<meta property="og:image" content="${host}/assets/${cover}.webp">
+<meta property="og:site_name" content="Ideas">
+${cover ? `<meta property="og:image" content="${host}/assets/${cover}.webp">` : ''}
 <meta property="og:url" content="${host}${url}">
 ${date?`<meta property="og:type" content="article"><meta property="article:published_time" content="${date}">`:''}
 <link rel="canonical" href="${host}${url}">
 <link rel="icon" href="data:,">
 <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.theme==='dark') document.documentElement.dataset.theme='dark'}catch{}</script>
-<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 <script src="/assets/app.js?v=2" defer></script>
 ${date?`<link rel="stylesheet" href="/assets/figures.css">
 <script type="module" src="/assets/figures.js"></script>`:''}
@@ -84,11 +85,10 @@ ${date?`<link rel="stylesheet" href="/assets/figures.css">
 <footer class="wrap"><span>© ${new Date().getUTCFullYear()} Conan Yi</span>${date?'<a href="/">All essays</a>':theme}</footer>
 </body></html>`
 }
-const intro = `<section class="hero"><div><h1>Discoveries<span>.</span></h1><p>Essays by Conan Yi</p></div>
-<img class="range" src="/assets/mountains.webp" width="1650" height="550" alt=""></section>`
+const intro = `<section class="hero"><h1>Ideas<span>.</span></h1><p>Essays by Conan Yi</p></section>`
 const cards = articles.map(a=>`<article><a href="${a.url}" aria-label="${esc(a.title)}">${picture(a)}${meta(a)}
 <h2>${esc(a.title)} ${arrow}</h2><p>${esc(a.summary)}</p></a></article>`).join('')
-writeFileSync('dist/index.html',layout(`${intro}<div id="cards">${cards}</div>`))
+writeFileSync('dist/index.html',layout(`${intro}<div id="cards">${cards}</div>`,{cover:articles[0]?.cover}))
 for (const [i,a] of articles.entries()) {
   const next = articles[(i+1)%articles.length]
   const folder = `dist${a.url}`
@@ -98,12 +98,12 @@ for (const [i,a] of articles.entries()) {
     continue
   }
   writeFileSync(folder+'index.html',layout(`<div id="progress"></div>
-  <nav><a href="/">${arrow} Discoveries</a>${theme}</nav>
+  <nav><a href="/">${arrow} Ideas</a>${theme}</nav>
   <article class="reader">
     <header><div>${meta(a)}<h1>${esc(a.title)}</h1><div class="author">By Conan Yi</div></div>${picture(a)}</header>
     <div class="prose">${a.content}</div>
     ${next===a?'':`<a class="next" href="${next.url}">${picture(next)}<div><small>Read next</small><h2>${esc(next.title)}</h2></div>${arrow}</a>`}
   </article>`,a))
 }
-writeFileSync('dist/404.html',layout(`<section class="empty"><h1>Page not found</h1><a href="/">Back to Discoveries</a></section>`,{title:'Page not found',url:'/404.html'}))
+writeFileSync('dist/404.html',layout(`<section class="empty"><h1>Page not found</h1><a href="/">Back to Ideas</a></section>`,{title:'Page not found',url:'/404.html'}))
 console.log(`Built ${articles.length} articles.`)
