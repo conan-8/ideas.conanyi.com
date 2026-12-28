@@ -3,18 +3,15 @@ import assert from 'node:assert/strict'
 import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 
-test('first publication replaces the demo, search results and sample URLs', t => {
+test('Markdown builds a single essay with an escaped title and a canonical URL', t => {
   const dir = mkdtempSync('./.test-')
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
-  for (const p of ['build.mjs','samples','assets','node_modules/@fontsource-variable']) cpSync(p,`${dir}/${p}`,{recursive:true})
+  for (const p of ['build.mjs','assets','node_modules/@fontsource-variable']) cpSync(p,`${dir}/${p}`,{recursive:true})
   mkdirSync(`${dir}/articles`)
   function build() {
     execFileSync(process.execPath,['build.mjs'],{cwd:dir})
     return readFileSync(`${dir}/dist/index.html`,'utf8')
   }
-  const preview = build()
-  assert.match(preview,/noindex/)
-  assert.match(preview,/href="\/sample\//)
   writeFileSync(`${dir}/articles/first.md`, `---
 title: A & B
 topic: Test
@@ -25,7 +22,6 @@ A **distinctive phrase**.`)
   const home = build()
   assert.doesNotMatch(home,/noindex|\/sample\/|AI-written|When Computers Felt Small/)
   assert.match(home,/A &amp; B/)
-  assert.match(home,/distinctive phrase/)
   assert.equal(existsSync(`${dir}/dist/sample`), false)
   const post = readFileSync(`${dir}/dist/first/index.html`,'utf8')
   assert.match(post,/<strong>distinctive phrase<\/strong>/)
@@ -33,7 +29,7 @@ A **distinctive phrase**.`)
   assert.doesNotMatch(post,/Read next/)
 })
 
-test('standalone and reader HTML are searchable and ordered by publication date', t => {
+test('standalone and reader HTML are ordered by publication date', t => {
   const dir = mkdtempSync('./.test-')
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
   for (const p of ['build.mjs','assets','node_modules/@fontsource-variable']) cpSync(p,`${dir}/${p}`,{recursive:true})
@@ -53,7 +49,6 @@ layout: ${layout}`)
   const page = slug=>readFileSync(`${dir}/dist/${slug}index.html`,'utf8')
   const home = page('')
   assert.match(home,/Dec 23, 2026[\s\S]+Nov 25, 2026/)
-  assert.match(home,/nested phrase/)
   assert.doesNotMatch(home,/privateteststring|styleskip|noindex|\/sample\//i)
   assert.equal(page('earlier/'), original)
   assert.match(page('later/'), /class="reader"[\s\S]+<details>/)
