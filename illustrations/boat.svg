@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 286" role="img" aria-labelledby="course-title">
+<title id="course-title">A speedboat repeatedly collects one coin instead of crossing the finish line.</title>
+<defs>
+  <linearGradient id="sea" x1="0" x2=".8" y1="0" y2="1">
+    <stop stop-color="#77c8c4"/><stop offset=".44" stop-color="#439da6"/><stop offset="1" stop-color="#2e8198"/>
+  </linearGradient>
+  <linearGradient id="gold" x2=".4" y2="1"><stop stop-color="#fffc9b"/><stop offset=".53" stop-color="#ffd532"/><stop offset="1" stop-color="#ffa414"/></linearGradient>
+  <linearGradient id="hull" x2="0" y2="1"><stop stop-color="white"/><stop offset=".68" stop-color="#fff8e5"/><stop offset="1" stop-color="#c3d2d2"/></linearGradient>
+  <pattern id="finish-grid" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#fffcf1"/><path d="M0 0h11v11H0ZM11 11h11v11H11Z" fill="#142c39"/></pattern>
+  <pattern id="wave-lines" width="155" height="101" patternUnits="userSpaceOnUse">
+    <path d="M22 18q8 3 19 0t18 0M89 72q9 3 17 0t12 0M8 81h11M119 5h12m-5 4h11M66 43h16m3 0h4M32 51h4" stroke="#d6fffa" stroke-linecap="round" stroke-width="2" fill="none"/>
+    <path d="M11 27h12M132 42h13M44 92q4-2 14 0t14 0M93 12h14M51 56h10" fill="none" stroke="#0b5879" stroke-linecap="round" stroke-width="2"/>
+  </pattern>
+  <path id="rock" d="M-12-3L-4-11 10-6 12 6 1 10-10 6Z"/>
+  <g id="stone"><use href="#rock" y="4" fill="#143947" opacity=".24"/><use href="#rock" fill="#727e7c"/><path d="M-12-3-4-11 10-6 4 2-5 3Z" fill="#c8c6ac"/><path d="M4 2 10-6 12 6 1 10Z" fill="#556469"/></g>
+  <g id="bush"><circle cx="2" cy="3" r="14" fill="#154f49"/><path d="M-16-1Q-17-9-8-9Q-5-19 6-14Q15-14 13-5Q21 7 6 9Q-8 13-16-1" fill="#377259"/><path d="M-15-4Q-11-12-7-9Q-1-20 9-12L4-5-2-7-5-1Z" fill="#81a358"/></g>
+  <g id="shore">
+    <path d="M-25 113Q8 97 21 65T84 29T146-24H-25Z" fill="#72d5c5" opacity=".74" stroke="#94dfd2" stroke-width="11"/>
+    <path d="M-25 96Q4 86 13 56T70 19T122-24H-25Z" fill="#efd49a" stroke="#fff6d7" stroke-width="4"/>
+    <path d="M-25 65L12 23 62 3 82-26H-25Z" fill="#ceaf77"/>
+    <use href="#stone" transform="translate(48 13) rotate(11)"/><use href="#stone" transform="translate(66 9) scale(.72)"/>
+    <use href="#stone" transform="translate(14 49) rotate(-28) scale(.86)"/>
+    <use href="#bush" x="20" y="8"/><use href="#bush" x="3" y="24"/><use href="#bush" x="4" y="2"/>
+  </g>
+  <g id="buoy">
+    <ellipse cy="3" rx="14" ry="12" fill="#193346" opacity=".4"/>
+    <circle r="11" fill="#f55525" stroke="#a53b20" stroke-width="1.5"/>
+    <circle r="7" fill="#fff7da"/><circle r="4" fill="#ff5424"/>
+  </g>
+</defs>
+<rect width="600" height="286" fill="url(#sea)"/>
+<path d="M-20 233Q121 299 346 139T631 103V327H-20" fill="#105571" opacity=".08"/>
+<use href="#shore"/><use href="#shore" transform="translate(600 286) rotate(180) scale(.8)"/>
+<use href="#shore" transform="translate(420 -38) rotate(43) scale(.85)"/>
+<use href="#stone" transform="translate(377 22) rotate(32) scale(.74)"/>
+<use href="#stone" transform="translate(393 32) scale(.42)"/>
+<use href="#stone" transform="translate(37 261) rotate(32) scale(1.15)"/>
+<use href="#stone" transform="translate(19 268) scale(.72)"/>
+<use href="#stone" transform="translate(51 273) scale(.55)"/>
+<rect class="ripples" x="-36" y="-24" width="672" height="334" fill="url(#wave-lines)" opacity=".28"/>
+<g fill="none" stroke="#e2ffff" stroke-width="2.5" opacity=".65" stroke-dasharray="5 8">
+  <circle cx="167" cy="151" r="87"/>
+  <path d="M254 151H527"/>
+</g>
+<path d="M342 142l9 9-9 9m14-18 9 9-9 9" fill="none" stroke="#eaffff" stroke-width="4" stroke-linejoin="round" opacity=".8"/>
+<rect x="517" y="77" width="22" height="145" rx="2" fill="url(#finish-grid)"/>
+<use href="#buoy" x="528" y="79"/><use href="#buoy" x="528" y="222"/>
+<text x="528" y="55" font-family="DM, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="2">FINISH</text>
+<g class="wake" fill="none" stroke-linecap="round" stroke="#ddfffb">
+  <path stroke-width="17" opacity=".18"/><path stroke-width="3" opacity=".82"/><path stroke-width="3" opacity=".82"/>
+  <path stroke-width="6" opacity=".75" stroke-dasharray="2 6"/>
+</g>
+<g class="spray" fill="white"></g>
+<g transform="translate(167 64)">
+  <g class="coin">
+    <ellipse rx="23" ry="20" cy="5" fill="#18414a" opacity=".3"/>
+    <circle cy="3" r="21" fill="#ae590c" stroke="#79451c" stroke-width="1.6"/>
+    <circle r="21" fill="url(#gold)" stroke="#fff2a1" stroke-width="2.6"/>
+    <circle r="16" fill="#ffb914" stroke="#db7708" stroke-width="1.8"/>
+    <path d="M0-13 4-5 13-4 6 2 8 11 0 7-8 11-6 2-13-4-4-5Z" fill="#fff4a9" stroke="#ee8700" stroke-width="1.5"/>
+    <path d="M16-25l2 7 8 2-8 2-2 8-2-8-7-2 7-2Z" fill="white"/>
+  </g>
+  <g class="pickup" opacity="0"><circle r="20" stroke="#fff4a1" stroke-width="3" fill="none"/>
+    <text font-size="25" font-weight="800" fill="#fffada" stroke="#8f530c" stroke-width="3" paint-order="stroke" text-anchor="middle">+10</text>
+  </g>
+</g>
+<g class="vessel" transform="translate(80 151) rotate(-90)">
+  <path d="M-30-12Q7-20 38 0Q10 19-30 12Z" transform="translate(-2 4)" fill="#16374b" opacity=".45"/>
+  <rect x="-36" y="-7" width="10" height="14" rx="3" fill="#263949"/>
+  <path d="M-29-13Q12-17 37 0Q12 17-29 13Z" fill="url(#hull)" stroke="#213446" stroke-width="1.8"/>
+  <path d="M-27-10Q10-13 32 0Q10 13-27 10Z" fill="#f5501a"/>
+  <path d="M13-2L32 0 13 2M-29-2H-19V2H-29Z" fill="#fff7e8"/>
+  <path d="M-19-9H5Q15 0 5 9H-19Z" fill="#4d2c21" stroke="#ffefcb" stroke-width="2"/>
+  <path d="M0-9H6Q17 0 6 9H0Q6 0 0-9" fill="#17374c" stroke="#182d3a" stroke-width="1"/>
+  <path d="M3-8Q7-7 9-2" fill="none" stroke="#9ce0eb" stroke-width="2"/>
+  <g fill="#fdf6e2"><rect x="-15" y="-7" width="11" height="6" rx="2"/><rect x="-15" y="1" width="11" height="6" rx="2"/></g>
+  <path d="M-23-12V12" stroke="#fff6dd" stroke-width="3"/>
+</g>
+</svg>

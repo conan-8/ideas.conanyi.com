@@ -167,79 +167,182 @@ for(const id of ['desk','noise']){
 const wall=$('#wall')
 if (wall) {
   const tasks=[
-    ['Open the blank document','Write three terrible sentences for the opening','Keep going for five minutes'],
+    ['Write a test that pauses the timer at 12:34','Run it and see 12:38 instead of 12:34','Make one change and rerun the test'],
+    ['Write three terrible opening sentences','Read them back and pick one','Write the paragraph that follows it'],
     ['Put on your running shoes','Stand on the porch looking vaguely athletic','Jog to the end of the block']
   ]
-  const messages=['Small enough to start.','First step done.','You’ve got momentum.','You’re already in motion.']
   const checks=$('.checks',wall), bricks=$('.bricks',wall), action=$('.action',wall)
-  function update() {
-    $('output',wall).textContent=checks.hidden?'Where do you even start?':messages[all(':checked',checks).length]
-    action.textContent=checks.hidden?'Break it down':'Reset task'
+  const progress=tasks.map(list=>list.map(()=>false))
+  let chosen
+  function update(){
+    const [a,b]=[0,chosen].map(i=>progress[i].filter(Boolean).length)
+    $('output',wall).textContent=checks.hidden?'Where do you even start?':
+      a+b===6?'Both tasks done.':`Agent ${a}/3 · Me ${b}/3`
+    action.textContent=checks.hidden?'Break it down':'Reset tasks'
+    action.setAttribute('aria-expanded',!checks.hidden)
   }
   choices(wall,'.choices button',i=>{
-    checks.hidden=true
-    bricks.hidden=false
-    bricks.textContent=all('.choices button',wall)[i].textContent
-    checks.innerHTML=tasks[i].map(t=>`<label><input type="checkbox">${t}</label>`).join('')
+    chosen=i+1
+    $('span:last-child',bricks).textContent=all('.choices button',wall)[i].textContent
+    checks.replaceChildren()
+    for(let row=0;row<3;row++){
+      for(const col of [0,chosen]){
+        const label=document.createElement('label')
+        const input=document.createElement('input')
+        input.type='checkbox'
+        input.checked=progress[col][row]
+        input.onchange=()=>{progress[col][row]=input.checked;update()}
+        label.append(input,tasks[col][row])
+        checks.append(label)
+      }
+    }
     update()
   })
   action.onclick=()=>{
     bricks.hidden=checks.hidden
     checks.hidden=!checks.hidden
-    for(const c of all('input',checks)) c.checked=false
+    if(checks.hidden){
+      progress.forEach(list=>list.fill(false))
+      for(const c of all('input',checks)) c.checked=false
+    }
     update()
   }
-  checks.onchange=update
 }
 
 const reward=$('#reward')
 if(reward) {
-  let human, paused, escaping, angle, prev, travel, time
-  const action=$('.action',reward),pause=$('.reset',reward),pawn=$('.pawn',reward)
-  const label=$('svg>text',reward)
-  function paint(dt) {
-    const seconds=paused?0:dt
-    if(escaping) travel=Math.min(1,travel+seconds/2.4)
-    else time+=seconds
-    angle=time*1.6
-    const x=124+61*Math.cos(angle),y=90+61*Math.sin(angle)
-    pawn.setAttribute('transform',`translate(${x+(438-x)*travel},${y+(90-y)*travel})`)
-    const points=Math.floor(angle*3/(2*Math.PI))*10
-    const progress=Math.round(travel*100)
-    if(prev!==points+'-'+progress){
-      prev=points+'-'+progress
-      $('.score',reward).innerHTML=`<span>${human?'Busywork':'Points'} <strong>${points}</strong></span><span>${human?'Real work':'Race progress'} <strong>${progress}%</strong></span>`
-    }
-    pause.hidden=travel===1
+  const boat=$('.race-scene svg',reward), busy=$('.busy-scene',reward)
+  const action=$('.action',reward),pause=$('.reset',reward)
+  const caption=$('figcaption span',reward), original=caption.textContent
+  const coin=$('.coin',boat),effect=$('.pickup',boat),pawn=$('.vessel',boat)
+  const trails=all('.wake path',boat), waves=$('.ripples',boat)
+  const spray=Array.from({length:18},()=>{
+    const dot=document.createElementNS(boat.namespaceURI,'circle')
+    $('.spray',boat).append(dot)
+    return dot
+  })
+  const tau=2*Math.PI
+  const radius=87, spin=1.45, finish=550
+  let human, paused, escaping, arrived, angle, points, time, collectedAt, x, y, heading, history
+  let pointsEl, progressEl
+  function pose(t){
+    return {x:167+radius*Math.cos(t),y:151+radius*Math.sin(t),heading:t+Math.PI/2}
   }
-  function reset() {
-    time=travel=0
-    prev=null
+  function renderWake(){
+    // Use the boat’s recent positions so the foam follows the turn.
+    const indexAt=d=>history[Math.min(history.length-1,d)]
+    const p=(index,side)=>{
+      const h=indexAt(index)
+      const spread=side*(7+index*.7)
+      return [(h.x-Math.sin(h.heading)*spread).toFixed(1),(h.y+Math.cos(h.heading)*spread).toFixed(1)]
+    }
+    for(const [i,side] of [0,-1,1,0].entries()){
+      const line=Array.from({length:16},(_,n)=>p(n+4,side))
+      trails[i].setAttribute('d','M'+line.join('L'))
+    }
+    spray.forEach((dot,i)=>{
+      const f=(i/18+time*1.26)%1
+      const [cx,cy]=p(5+Math.floor(f*15),(i%2?1:-1)*(.8+.5*Math.sin(i*7)))
+      dot.setAttribute('cx',cx)
+      dot.setAttribute('cy',cy)
+      dot.setAttribute('r',2.8-f*2.4)
+      dot.setAttribute('opacity',1-f)
+    })
+    waves.setAttribute('transform',`translate(${12*Math.sin(time*.52)} ${3*Math.cos(time)})`)
+  }
+  function paint(){
+    if(human){
+      $('.worker',busy).setAttribute('transform',`translate(${x} ${y})`)
+    } else {
+      pawn.setAttribute('transform',`translate(${x} ${y}) rotate(${heading*360/tau})`)
+      const age=time-collectedAt
+      const scale=Math.max(0,Math.min(1,(age-1.1)/.3))
+      coin.setAttribute('transform',`translate(0 ${1.5*Math.sin(time*3)}) scale(${scale})`)
+      effect.setAttribute('opacity',Math.max(0,Math.min(1,2-2*age)))
+      if(age<1){
+        $('circle',effect).setAttribute('r',20+age*30)
+        $('text',effect).setAttribute('y',-20-26*age)
+      }
+      $('.wake',boat).setAttribute('opacity',arrived?0:1)
+      $('.spray',boat).setAttribute('opacity',arrived?0:1)
+      if(!arrived) renderWake()
+    }
+    const pct=arrived?100:Math.max(0,Math.floor((x-254)*100/(finish-254)))
+    if(progressEl.textContent!==pct+'%') progressEl.textContent=pct+'%'
+    if(pointsEl.textContent!==String(points)) pointsEl.textContent=points
+  }
+  function reset(){
+    escaping=arrived=false
     paused=reduced
-    escaping=false
+    points=time=0
+    collectedAt=-10
+    angle=Math.PI
+    ;({x,y,heading}=pose(angle))
+    history=Array.from({length:20},(_,i)=>pose(angle-i*4/radius))
+    $('.score',reward).innerHTML=`<span>${human?'Busywork':'Points'} <strong>0</strong></span><span>${human?'Real work':'Race progress'} <strong>0%</strong></span>`
+    ;[pointsEl,progressEl]=all('.score strong',reward)
+    caption.textContent=human?'Another task checked off. How much of the essay is written?':original
     action.textContent=human?'Close the tab':'Break the loop'
+    pause.hidden=false
     pause.textContent=paused?'Play':'Pause'
-    paint(0)
+    paint()
   }
   choices(reward,'.choices button',i=>{
     human=i===1
-    label.textContent=human?'Real work':'Finish line'
-    const names=human?['Calendar','Folders','Note apps']:['+10','+10','+10']
-    all('.boosts text',reward).forEach((t,i)=>t.textContent=names[i])
-    $('path',pawn).setAttribute('d',human?'M-7-6H7V4H-7ZM-10 6H10V8H-10Z':'M-10 2H10L6 7H-6ZM-6 0H0V-9ZM2 0H7L2-7Z')
+    boat.style.display=human?'none':'block'
+    busy.style.display=human?'block':'none'
     reset()
   })
   pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Play':'Pause'}
+  function finishRace(){
+    x=finish
+    y=151
+    heading=0
+    arrived=true
+    pause.hidden=true
+    caption.textContent=human?'The first draft is on the page.':`Across the line. The score stayed at ${points} while progress went from 0 to 100%.`
+  }
   action.onclick=()=>{
     if(escaping) return reset()
     escaping=true
     paused=false
     pause.textContent='Pause'
     action.textContent='Reset loop'
-    if(reduced) travel=1
-    paint(0)
+    if(reduced) finishRace()
+    paint()
   }
-  animate(reward,dt=>{if(!paused && travel<1) paint(dt)})
+  animate(reward,dt=>{
+    if(paused||arrived) return
+    time+=dt
+    if(!escaping){
+      // The top of the circle holds the only coin. Score once per crossing.
+      const offset=1.5*Math.PI
+      const lap=Math.floor((angle-offset)/tau)
+      angle+=dt*spin
+      if(Math.floor((angle-offset)/tau)>lap){
+        points+=10
+        collectedAt=time
+      }
+      ;({x,y,heading}=pose(angle))
+    } else {
+      // Turn toward the finish with a bounded turn rate, then accelerate.
+      const desired=Math.atan2(151-y,finish-x)
+      const delta=Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading))
+      heading+=Math.max(-4*dt,Math.min(4*dt,delta))
+      const speed=135+56*Math.cos(delta)
+      x+=Math.cos(heading)*speed*dt
+      y+=Math.sin(heading)*speed*dt
+      if(x>=finish-1) finishRace()
+    }
+    if(!human){
+      const last=history[0]
+      if(Math.hypot(x-last.x,y-last.y)>=4){
+        history.unshift({x,y,heading})
+        history.pop()
+      }
+    }
+    paint()
+  })
 }
 
 const hill=$('#hill')

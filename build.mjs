@@ -28,7 +28,7 @@ const articles = files(source).map(file => {
     parse(html ? readFileSync(`${source}/${slug}.yml`, 'utf8') : parts[1])
   const standalone = html && layout==='standalone'
   if (html && !['standalone','reader'].includes(layout)) throw Error(`Unknown layout in ${slug}.yml`)
-  const content = html ? raw : md.render(parts[2].trim())
+  const content = html ? raw.replace('<!-- boat illustration -->', () => readFileSync('illustrations/boat.svg', 'utf8')) : md.render(parts[2].trim())
   const body = readingText(standalone ? parseDocument(content) : parseFragment(content)).replace(/\s+/g,' ').trim()
   const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date).toISOString().slice(0,10) === date
   if (![title, summary, body].every(s => typeof s === 'string' && s.trim()) ||
@@ -76,10 +76,10 @@ ${date?`<meta property="og:type" content="article"><meta property="article:publi
 <link rel="icon" href="data:,">
 <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.theme==='dark') document.documentElement.dataset.theme='dark'}catch{}</script>
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 <script src="/assets/app.js?v=2" defer></script>
-${date?`<link rel="stylesheet" href="/assets/figures.css?v=2">
-<script type="module" src="/assets/figures.js"></script>`:''}
+${date?`<link rel="stylesheet" href="/assets/figures.css?v=3">
+<script type="module" src="/assets/figures.js?v=3"></script>`:''}
 </head>
 <body><main class="wrap">${content}</main>
 <footer class="wrap"><span>© ${new Date().getUTCFullYear()} Conan Yi</span>${date?'<a href="/">All essays</a>':theme}</footer>

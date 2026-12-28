@@ -21,8 +21,8 @@
 </figure>
 
 <p>In AI engineering, the harness is everything wrapped around the raw model. It’s the system prompt that gives the agent its baseline instructions, the tools it can reach, the guardrails that keep it from drifting and the feedback loops that tell it when it’s off track.</p>
-<p>When an agent fails repeatedly, I’ll look at all of that before I even think about changing the model itself.</p>
-<p>Here’s the setup I give myself when I sit down to work.</p>
+<p>Say I ask an agent to figure out why a test is failing. Five minutes later, it’s reorganizing the entire project. I can keep interrupting it to say “please stop moving files around.” Or I can give it permission to read the code and run the test, and hold off on letting it edit anything until it’s found the problem.</p>
+<p>I’d pick the second option without thinking twice. Which makes my desk a little embarrassing.</p>
 <p>I leave my phone face up next to my keyboard, keep thirty browser tabs open and give myself a vague, intimidating instruction like “work on the project.” Then, when I inevitably spend forty minutes watching a stranger restore a rusty 1950s toaster, I blame my willpower.</p>
 <blockquote>I gave myself a tool called <code>infinite_distraction</code>, placed it right at the top of my tool list and acted shocked when my brain called it.</blockquote>
 
@@ -39,9 +39,10 @@
 </figure>
 
 <h2>Lost in the middle</h2>
-<p>Once you start looking at your own habits through the lens of systems engineering, the parallels get uncomfortably sharp.</p>
-<p>Take attention. Modern AI models use attention mechanisms to decide which parts of their input matter most at any given moment. Even very capable models can struggle when their context window, a kind of working memory, fills up with irrelevant information. Bury the actual instructions in the middle of all that clutter and the model can lose track of what you asked it to do. Researchers call this the “lost in the middle” problem.</p>
-<p>We treat our own working memory like a junk drawer.</p>
+<p>Have you ever been twenty messages deep with a coding agent and decided it would be easier to just open a new chat?</p>
+<p>By then, the conversation has three abandoned plans, a few hundred lines of logs and a very confident explanation of why the last fix was definitely going to work. Somewhere in the middle is the one sentence that actually matters.</p>
+<p>Models can struggle to use information buried in the middle of a long input. Researchers call this the “lost in the middle” problem. So I can start a fresh chat with the failing test, the relevant code and a sentence about what I expected to happen. Now the agent doesn’t have to work out which of those three plans I still care about.</p>
+<p>What’s funny is that every morning I get a fresh chat for free. Look at what I put in it.</p>
 <p>Think about what happens when you check your messages, the news and social media within five minutes of waking up. Before you’ve even brushed your teeth, you’ve injected a hundred unrelated tokens into your morning system prompt.</p>
 <p>Now you’re carrying the mild annoyance of an unanswered text, a weird headline you can’t do anything about, and the sudden, uninvited knowledge of what an acquaintance from high school ate for breakfast in Lisbon.</p>
 <p>Then you sit down at your desk an hour later and wonder why your brain feels like it’s running on a 2012 laptop.</p>
@@ -54,49 +55,63 @@
 <div class="actions"><output>6 thoughts competing for attention</output><button class="reset">Refill</button></div>
 </figure>
 
-<p>Clearing your desk, putting your phone in another room or scribbling down every nagging errand on a scrap of paper before you start working is just context pruning. You’re giving the thing in front of you a chance.</p>
+<p>I can’t open a new chat with my brain. I can put the errands on a scrap of paper, leave my phone in another room and open the document before I open my messages. The project gets to be the first thing I think about. Lisbon can wait.</p>
 
-<h2>Three terrible sentences</h2>
-<p>The same goes for how we handle hard problems. Hand a language model a massive, open-ended prompt and demand a final answer immediately, and it can get tangled up in the logic or confidently make things up. So we break the problem into smaller steps and give it a way to check each one.</p>
-<p>Then we sit down in front of a blank document with a two-word instruction.</p>
+<h2 id="three-terrible-sentences">Three terrible sentences</h2>
+<p>Imagine I’m building a study timer. I hit pause at 12:34, look away for a few seconds and come back to 12:38.</p>
+<p>I could tell my coding agent to “fix the timer.” It might rewrite the display, change how the app stores time and throw in a new pause button for good measure. If the timer still ticks, I’ve now got three changes to untangle.</p>
+<p>Here’s a better first prompt. <em>“Write a test that pauses the timer, advances the clock four seconds and checks that the display still says 12:34. Stop there.”</em></p>
+<p>If the test passes, the agent hasn’t reproduced the bug yet. I’d much rather find that out now, before it touches the timer. Once the test fails the way I expect, I can ask for one small change and run the same test again.</p>
+<p>The useful part of splitting up the job is that the first step tells me what the second one should be.</p>
+<p>Then I open a blank document and give myself this incredibly detailed prompt.</p>
 <p><em>Write essay.</em></p>
-<p>Procrastination thrives on that kind of ambiguity. Your brain can’t see the next clear step, so it treats the whole task like a brick wall and looks for an exit.</p>
-<p>Try “open the file and write three terrible sentences for the opening.” Or shrink “go for a run” down to “put on your shoes and stand on the porch looking vaguely athletic.”</p>
-<p>Suddenly the next step is small enough to take.</p>
+<p>Apparently the agent gets a precise first step and a stopping point. I get two words and the rest of the evening to procrastinate.</p>
+<p>So what would I ask myself to do if I were the agent?</p>
+<p><em>“Write three terrible sentences about the night the agent kept apologizing. Stop there.”</em></p>
+<p>Now I’ve got something to inspect. Maybe two sentences are boring and the third one makes me laugh. Great. I know which one to open with.</p>
 
 <figure class="plate" id="wall">
-<figcaption><small>04 &nbsp; / &nbsp; Better prompts</small><b>Shrink the task</b></figcaption>
+<figcaption><small>04 &nbsp; / &nbsp; Better prompts</small><b>Shrink the task</b>Pick a task and compare your first move with the agent’s.</figcaption>
 <div class="choices"><button aria-pressed="true">Write the essay</button><button aria-pressed="false">Go for a run</button></div>
-<div class="bricks">Write the essay</div>
+<div class="pair-head"><span>For the agent</span><span>For me</span></div>
+<div class="bricks"><span>Fix the timer</span><span>Write the essay</span></div>
 <div class="checks" hidden></div>
-<div class="actions"><output>Where do you even start?</output><button class="action">Break it down</button></div>
+<div class="actions"><output>Where do you even start?</output><button class="action" aria-expanded="false">Break it down</button></div>
 </figure>
 
-<h2>The reward for going nowhere</h2>
+<h2 id="reward-hacking">The reward for going nowhere</h2>
 <p>There’s a darker parallel that hits a little closer to home. In reinforcement learning, an agent will sometimes find a loophole that maximizes its score without actually doing what the designer wanted. It’s called reward hacking.</p>
-<p>A boat-racing AI might discover that spinning in circles to collect regenerating turbo icons earns more points than finishing the race.</p>
-<p>Humans do this constantly, and we usually disguise it as productivity.</p>
-<p>Spending two hours color-coding a calendar, reorganizing a folder structure or researching the perfect note-taking app that will finally fix your life feels fantastic. It looks like work. Meanwhile, the one difficult task you’re actually avoiding is sitting there untouched and quietly judging you.</p>
+<p>Imagine training an AI to race a speedboat. To encourage it to follow the course, you give it ten points every time it picks up a coin. Then it discovers that by the time it circles back, the very same coin has reappeared.</p>
 
 <figure class="plate" id="reward">
-<figcaption><small>05 &nbsp; / &nbsp; Reward hacking</small><b>A high score, zero progress</b></figcaption>
+<figcaption><small>05 &nbsp; / &nbsp; Reward hacking</small><b>A high score, zero progress</b><span>Watch the coin come back. Can you get the boat across the line?</span></figcaption>
 <div class="choices"><button aria-pressed="true">AI boat</button><button aria-pressed="false">Human</button></div>
-<svg viewBox="0 0 500 178" aria-hidden="true">
-<circle cx="124" cy="90" r="61" fill="none" stroke="currentColor" stroke-dasharray="4 5" opacity=".4"/>
-<path d="M186 90H437" stroke="currentColor" stroke-dasharray="4 5" opacity=".4"/>
-<g class="boosts" fill="currentColor" font-size="16" text-anchor="middle"><text x="124" y="34">+10</text><text x="64" y="95">+10</text><text x="124" y="157">+10</text></g>
-<path d="M438 43v76" stroke="currentColor" stroke-width="2"/><path d="M438 43l36 11-36 11Z" fill="var(--accent)"/>
-<text x="438" y="146" text-anchor="middle" fill="currentColor" font-size="15">Finish line</text>
-<g class="pawn" transform="translate(185,90)"><circle r="16" fill="var(--accent)"/><path fill="#fff" d="M-10 2H10L6 7H-6ZM-6 0H0V-9ZM2 0H7L2-7Z"/></g>
-</svg>
+<div class="race-scene"><!-- boat illustration -->
+<svg class="busy-scene" viewBox="0 0 600 286" aria-hidden="true" style="display:none">
+<circle cx="167" cy="151" r="87" stroke="currentColor" fill="none" stroke-dasharray="5 7"/>
+<path d="M254 151H528M528 80V220" stroke="currentColor" stroke-dasharray="5 7"/>
+<path d="M528 80l45 16-45 16Z" fill="var(--accent)"/>
+<g fill="currentColor" font-size="20" text-anchor="middle"><text x="167" y="33">Calendar</text><text x="167" y="278">Folders</text><text x="51" y="122">Notes</text><text x="521" y="250">Real work</text></g>
+<g class="worker"><circle r="22" fill="var(--accent)"/><path fill="white" d="M-10-8H10V6H-10ZM-14 8H14V11H-14Z"/></g></svg></div>
 <div class="score"><span>Points <strong>0</strong></span><span>Race progress <strong>0%</strong></span></div>
 <div class="actions"><button class="reset">Pause</button><button class="action">Break the loop</button></div>
 </figure>
 
-<p>Recognizing that urge as a misaligned reward signal makes it much easier to catch yourself in the act, laugh at it and close the tab.</p>
+<p>Every lap earns another ten points. As far as the boat is concerned, crossing the finish line would be a terrible idea. The game would end.</p>
+<p>One fix is to pay out only the first time the boat reaches each checkpoint, in order. Now, if it wants another ten points, it has to go somewhere.</p>
+<p>I’d love to tell you I’m smarter than the boat.</p>
+<p>Give me an essay to write and I can spend two hours color-coding my calendar, reorganizing my folders and researching the perfect note-taking app. Every time I finish one of those little jobs, I get to feel productive. The document is still blank.</p>
+<p>That’s my coin.</p>
+<blockquote>“The only thing that is doing the thing is doing the thing.”<cite>Strangest Loop, <a href="https://strangestloop.io/essays/things-that-arent-doing-the-thing">Things That Aren’t Doing the Thing</a></cite></blockquote>
+<p>If my coding agent spent an hour describing the test it was going to write, I’d interrupt it. Where’s the test?</p>
+<p>I should probably ask myself the same question. Thinking about the essay leaves me with a blank page. Planning out when I’m going to write it leaves me with a blank page. Writing “write essay” on a sticky note leaves me with a blank page and a sticky note.</p>
+<p>But if I write <em>“By the fourth apology, I’d had enough”</em> on that same sticky note, I’ve started the essay.</p>
+<p>So I can change what earns a check mark. Three opening sentences on the page. One I actually like. A paragraph that follows it. I can reorganize my folders as many times as I want, but it won’t get me past the first checkpoint.</p>
 
 <h2>Change the slope</h2>
-<p>Keeping our daily actions aligned with the person we actually want to be is an alignment problem. Nobody expects an AI system to stay aligned purely through good intentions. You build constraints. You design feedback loops. You shape the environment so that the path of least resistance points in the right direction.</p>
+<p>There’s one more change I’d make to the timer project. If I have to remind the agent to run the test after every edit, sooner or later one of us is going to forget. I can set the test to run automatically whenever the file changes. Now the agent finds out it broke the timer while the edit is still fresh.</p>
+<p>What would that look like for me? Say I want to run tomorrow morning. Tonight, while I’m wide awake and full of ambition, I can put my running shoes in front of the door and lay my clothes out beside them.</p>
+<p>Of course, laying out my shoes earns me exactly zero miles. It just makes it easier for the half-asleep version of me to put them on, stand on the porch looking vaguely athletic and jog to the end of the block.</p>
 
 <figure class="plate" id="hill">
 <figcaption><small>06 &nbsp; / &nbsp; The path of least resistance</small><b>Same goal, different slope</b></figcaption>
@@ -113,7 +128,8 @@
 <output>Hold or tap to push the ball uphill. Let go and watch.</output>
 </figure>
 
-<p>We spent the better part of a century trying to build machines that think like us. Now that we’ve finally gotten close, there’s a quiet irony sitting right in front of us. We’re much better at managing artificial minds than we are at managing our own.</p>
+<p>We spent the better part of a century trying to build machines that think like us. Now that we’ve finally gotten close, there’s a quiet irony sitting right in front of us.</p>
+<p id="artificial-minds" class="takeaway">We’re much better at managing artificial minds than we are at managing <em>our own.</em></p>
 <p>Maybe we’ve been thinking about self-control all wrong. Relying on willpower to get through every day is like trying to fix a buggy agent by yelling at the terminal.</p>
 <p>If we treated ourselves with half the patience and curiosity we bring to steering a machine, we might stop beating ourselves up every time we drift.</p>
 <p class="closing">We’d just pause, look around at the room we built, and quietly fix the harness.</p>

@@ -63,7 +63,18 @@ td:last-child,th:last-child{text-align:right}
 .cloud button{border-radius:30px;padding:8px 14px;border:1px solid var(--line);background:var(--paper);font-size:14px}
 .cloud button[aria-pressed=true]{opacity:.25;text-decoration:line-through}
 .cloud button[aria-pressed=true]:after{content:" +"}
-.bricks,.checks{min-height:176px;margin-top:18px}
+.pair-head,.checks,.bricks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pair-head{margin:21px 0 9px;font-size:13px;font-weight:600;color:var(--label)}
+.pair-head span{text-align:center}
+.bricks,.checks{min-height:196px}
+.bricks span{text-align:center;text-wrap:balance;padding:6px}
+.bricks span+span{border-left:2px solid var(--paper)}
+.race-scene{overflow:hidden;border-radius:11px;margin-top:20px;background:var(--soft)}
+#reward .race-scene svg{margin:0}
+#reward .score{font-size:15px}
+#reward .score strong{font-size:21px}
+#reward .score span:first-child strong{color:var(--label)}
+#reward .action{margin-left:auto}
 .bricks{display:grid;place-items:center;font:500 30px/1 var(--serif);letter-spacing:-.03em;color:var(--ink);border-radius:8px;background-color:var(--soft);background-image:linear-gradient(transparent 95%,var(--paper) 95%),linear-gradient(90deg,transparent 97%,var(--paper) 97%);background-size:100% 35px,85px 100%}
 .checks{display:grid;gap:8px}
 .checks label{display:flex;gap:11px;align-items:center;border:1px solid var(--line);padding:11px;border-radius:8px;cursor:pointer;color:var(--ink)}
@@ -101,7 +112,12 @@ td:last-child,th:last-child{text-align:right}
   .choices{gap:5px;flex-wrap:wrap}
   .choices button{font-size:13px;padding:8px 12px}
   .score{font-size:12px;gap:7px}
-  #reward svg text{font-size:20px;font-weight:550}
+  #wall .checks,#wall .bricks{gap:6px}
+  #wall .bricks{font-size:24px;min-height:146px}
+  #wall .checks label{flex-direction:column;align-items:start;gap:6px;font-size:14px;padding:10px}
+  #wall .checks input{margin:0}
+  #reward .score{font-size:13px}
+  #reward .score strong{font-size:17px}
   .score strong{font-size:14px}
   .plate>output{font-size:13px}
 }
