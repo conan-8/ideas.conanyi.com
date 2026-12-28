@@ -45,6 +45,7 @@ td:last-child,th:last-child{text-align:right}
 .dots{color:#84817c;font-size:11px}
 .command{font-weight:600;margin:12px 0 9px}
 .log{color:#ff9564;min-height:3.2em;white-space:pre-line}
+#loop .setup:not([hidden]) + .actions span{font-size:clamp(16px,2vw,17px);font-weight:500;line-height:1.35;text-wrap:balance}
 .setup,.objects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .setup b,.objects span{color:var(--ink);font-size:16px;display:block}
 .setup div,.objects>*{padding:17px;border-radius:9px;background:var(--soft);font-size:14px}

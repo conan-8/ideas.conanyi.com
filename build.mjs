@@ -78,7 +78,7 @@ ${date?`<meta property="og:type" content="article"><meta property="article:publi
 <script>try{if(localStorage.theme==='dark') document.documentElement.dataset.theme='dark'}catch{}</script>
 <link rel="stylesheet" href="/assets/style.css?v=5">
 <script src="/assets/app.js?v=2" defer></script>
-${date?`<link rel="stylesheet" href="/assets/figures.css">
+${date?`<link rel="stylesheet" href="/assets/figures.css?v=2">
 <script type="module" src="/assets/figures.js"></script>`:''}
 </head>
 <body><main class="wrap">${content}</main>
