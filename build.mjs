@@ -76,7 +76,7 @@ ${date?`<meta property="og:type" content="article"><meta property="article:publi
 <link rel="icon" href="data:,">
 <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.theme==='dark') document.documentElement.dataset.theme='dark'}catch{}</script>
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <script src="/assets/app.js?v=2" defer></script>
 ${date?`<link rel="stylesheet" href="/assets/figures.css">
 <script type="module" src="/assets/figures.js"></script>`:''}
