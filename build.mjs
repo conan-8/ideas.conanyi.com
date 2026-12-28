@@ -1,25 +1,41 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync } from 'node:fs'
 import MarkdownIt from 'markdown-it'
 import { parse } from 'yaml'
+import { parse as parseDocument, parseFragment } from 'parse5'
 
 const md = new MarkdownIt()
-const files = folder => readdirSync(folder).filter(f => f.endsWith('.md'))
+const files = folder => readdirSync(folder).filter(f => /\.(md|html)$/.test(f))
 const demo = files('articles').length === 0
 const source = demo ? 'samples' : 'articles'
 const host = 'https://ideas.conanyi.com'
 const esc = md.utils.escapeHtml
+function readingText(node) {
+  if (node.nodeName === '#text') return node.value
+  if (['style','script','template','noscript','head','nav','svg'].includes(node.nodeName)
+    || node.attrs?.some(a => a.name==='hidden')) return ''
+  return (node.childNodes || []).map(readingText).join(' ')
+}
+const slugs = new Set()
 const articles = files(source).map(file => {
-  const slug = file.slice(0,-3)
-  const raw = readFileSync(`${source}/${file}`, 'utf8').replace(/\r\n/g,'\n')
-  const parts = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
-  if (!parts || !/^[a-z0-9-]+$/.test(slug)) throw Error(`Check filename or front matter in ${file}`)
-  const {title, summary, topic, cover = 'mountains', date} = parse(parts[1])
-  const body = parts[2].trim()
+  const slug = file.split('.')[0]
+  if (!/^[a-z0-9-]+\.(html|md)$/.test(file) || slugs.has(slug) || ['assets','sample'].includes(slug))
+    throw Error(`Invalid or duplicate article address in ${file}`)
+  slugs.add(slug)
+  const raw = readFileSync(`${source}/${file}`, 'utf8')
+  const html = file.endsWith('.html')
+  const parts = html ? null : raw.replace(/\r\n/g,'\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
+  if (!html && !parts) throw Error(`Check front matter in ${file}`)
+  const {title, summary, topic, cover = 'mountains', date, layout='standalone'} =
+    parse(html ? readFileSync(`${source}/${slug}.yml`, 'utf8') : parts[1])
+  const standalone = html && layout==='standalone'
+  if (html && !['standalone','reader'].includes(layout)) throw Error(`Unknown layout in ${slug}.yml`)
+  const content = html ? raw : md.render(parts[2].trim())
+  const body = readingText(standalone ? parseDocument(content) : parseFragment(content)).replace(/\s+/g,' ').trim()
   const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date).toISOString().slice(0,10) === date
   if (![title, summary, topic, body].every(s => typeof s === 'string' && s.trim()) ||
     (!demo && !validDate) || !/^[a-z0-9-]+$/.test(cover) || !existsSync(`assets/${cover}.webp`))
     throw Error(`Check title, summary, topic, date, cover and body in ${file}`)
-  return {slug, title, summary, topic, cover, date, body, url:`/${demo ? 'sample/' : ''}${slug}/`,
+  return {slug, title, summary, topic, cover, date, body, content, standalone, url:`/${demo ? 'sample/' : ''}${slug}/`,
     minutes:Math.ceil(body.split(/\s+/).length/210)}
 })
 const order = ['computer','moon','marble','sea','stairs','pine']
@@ -105,12 +121,16 @@ for (const [i,a] of articles.entries()) {
   const next = articles[(i+1)%articles.length]
   const folder = `dist${a.url}`
   mkdirSync(folder,{recursive:true})
+  if (a.standalone) {
+    writeFileSync(folder+'index.html',a.content)
+    continue
+  }
   writeFileSync(folder+'index.html',layout(`<article class="reader">
   <a class="back" href="/">${icon('back')} Discoveries</a>
   <div class="byline">${meta(a)}${bookmark(a)}</div>
   <h1>${esc(a.title)}</h1><p class="deck">${esc(a.summary)}</p>
   ${demo?'<aside>AI-written sample for the site preview</aside>':''}
-  ${picture(a)}<div class="prose">${md.render(a.body)}</div>
+  ${picture(a)}<div class="prose">${a.content}</div>
   ${next===a?'':`<a class="next" href="${next.url}"><small>Read next</small><h2>${esc(next.title)} ${icon('arrow')}</h2></a>`}
   </article>`,a))
 }

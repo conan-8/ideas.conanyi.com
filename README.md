@@ -1,6 +1,6 @@
 # Discoveries
 
-[ideas.conanyi.com](https://ideas.conanyi.com) is Conan Yi’s writing collection. The site builds static pages from Markdown, with local fonts, full-text search, topic filters and a device-local reading list.
+[ideas.conanyi.com](https://ideas.conanyi.com) is Conan Yi’s writing collection. The site builds static pages from Markdown or HTML, with local fonts, full-text search, topic filters and a device-local reading list.
 
 ## Publish an article
 
@@ -36,3 +36,20 @@ Use Node 24 or newer and Python 3. Run `npm ci` once. Run `npm start` to build a
 GitHub Pages serves the generated `dist/` directory through GitHub Actions. The custom domain is set in Pages settings. Cloudflare DNS points the `ideas` CNAME to `conan-8.github.io`. Changing the site here leaves the account homepage untouched.
 
 The [illustrations](assets/) were created using the built-in image generation tool. [Art prompts](ARTWORK.md) document the source artwork. Newsreader and DM Sans are bundled from Fontsource with their licenses.
+
+## Publish HTML
+
+Save a trusted HTML file as `articles/my-essay.html`, with a second file `articles/my-essay.yml` containing its metadata. Use the same title, topic, date, summary and cover fields as above, without the Markdown separators. For example,
+
+```yaml
+title: "My essay"
+topic: "Science"
+date: 2026-01-01
+summary: "One line about the piece."
+cover: moon
+layout: standalone
+```
+
+- **standalone** serves a complete HTML document exactly as written, including its CSS and JavaScript. Add a link back to `/` in the document. The collection provides search and bookmarking. This is the default HTML mode.
+- **reader** wraps an HTML fragment in the journal layout. Omit the document shell and title. Use the article body, including figures, details or interactive elements. Scope custom styles to the piece.
+- Place extra assets under `assets/my-essay/` and reference them as `/assets/my-essay/file.ext`. Verify that the piece has no private data, unintended external dependencies or untrusted scripts before committing. HTML runs on the same origin as the site.

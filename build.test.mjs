@@ -32,3 +32,29 @@ A **distinctive phrase**.`)
   assert.match(post,/https:\/\/ideas\.conanyi\.com\/first\//)
   assert.doesNotMatch(post,/Read next/)
 })
+
+test('standalone and reader HTML are searchable and ordered by publication date', t => {
+  const dir = mkdtempSync('./.test-')
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  for (const p of ['build.mjs','assets','node_modules/@fontsource-variable']) cpSync(p,`${dir}/${p}`,{recursive:true})
+  mkdirSync(`${dir}/articles`)
+  function add(slug,date,layout,html) {
+    writeFileSync(`${dir}/articles/${slug}.html`,html)
+    writeFileSync(`${dir}/articles/${slug}.yml`,`title: ${slug}
+summary: Test summary
+topic: Test
+date: ${date}
+layout: ${layout}`)
+  }
+  const original = '<!doctype html><title>Example</title><style>/* styleskip */</style><main>Nested <b>phrase</b></main><script>const privateTestString = 1</script>'
+  add('earlier','2026-11-25','standalone',original)
+  add('later','2026-12-23','reader','<details><summary>Open</summary>Answer</details>')
+  execFileSync(process.execPath,['build.mjs'],{cwd:dir})
+  const page = slug=>readFileSync(`${dir}/dist/${slug}index.html`,'utf8')
+  const home = page('')
+  assert.match(home,/Dec 23, 2026[\s\S]+Nov 25, 2026/)
+  assert.match(home,/nested phrase/)
+  assert.doesNotMatch(home,/privateteststring|styleskip|noindex|\/sample\//i)
+  assert.equal(page('earlier/'), original)
+  assert.match(page('later/'), /class="reader"[\s\S]+<details>/)
+})
