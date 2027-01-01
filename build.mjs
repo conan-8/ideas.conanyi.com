@@ -98,7 +98,7 @@ const intro = `<section class="hero"><h1>Ideas</h1><p>from conan yi</p><p class=
   <summary>How it’s made</summary>
   <ol>
     <li>I yap to the AI about an idea I can’t stop thinking about.</li>
-    <li>The AI helps me put it into words, then builds the webpage you’re reading.</li>
+    <li>The AI helps fix my grammar, then builds the webpage you’re reading.</li>
   </ol>
 </details>`
 const cards = articles.map(a=>`<article><a href="${a.url}" aria-label="${esc(a.title)}">${picture(a)}${meta(a)}
