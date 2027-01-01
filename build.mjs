@@ -76,7 +76,7 @@ ${date?`<meta property="og:type" content="article"><meta property="article:publi
 <link rel="icon" href="data:,">
 <link rel="preload" href="/assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.theme==='dark') document.documentElement.dataset.theme='dark'}catch{}</script>
-<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 <script src="/assets/app.js?v=2" defer></script>
 ${date?`<link rel="stylesheet" href="/assets/figures.css?v=4">
 <script type="module" src="/assets/figures.js?v=4"></script>`:''}
@@ -85,7 +85,7 @@ ${date?`<link rel="stylesheet" href="/assets/figures.css?v=4">
 <footer class="wrap"><span>© ${new Date().getUTCFullYear()} Conan Yi</span>${date?'<a href="/">All essays</a>':theme}</footer>
 </body></html>`
 }
-const intro = `<section class="hero"><h1>Ideas</h1><p>from conan yi</p></section>`
+const intro = `<section class="hero"><h1>Ideas</h1><p>from conan yi</p><p class="subtitle">My ideas, brought to you with AI</p></section>`
 const cards = articles.map(a=>`<article><a href="${a.url}" aria-label="${esc(a.title)}">${picture(a)}${meta(a)}
 <h2>${esc(a.title)} ${arrow}</h2><p>${esc(a.summary)}</p></a></article>`).join('')
 writeFileSync('dist/index.html',layout(`${intro}<div id="cards">${cards}</div>`,{cover:articles[0]?.cover}))
