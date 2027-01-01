@@ -54,11 +54,18 @@ const theme = `<button id="theme" aria-label="Dark mode" aria-pressed="false" ti
 <g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button>`
 const meta = a=>`<div class="meta"><time datetime="${a.date}">${new Date(a.date).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})}</time><i></i>${a.minutes} min read</div>`
 const artAlt = {
+  comparison: 'A human hand and a robotic gripper inspect a wheeled robot turning inside a square.',
+  'two-percent': 'A robotic arm holds out an orange-laced running shoe as coins fall into an open palm.',
   race: 'A man typing at his laptop, reflected in an endless corridor of identical workstations.',
   harness: 'Tiny workers and cranes repair a giant marble head, lowering a missing piece of the brain into place.'
 }
 const picture = a => !a.cover ? '' : `<img class="cover" src="/assets/${a.cover}.webp" width="1200" height="600" alt="${esc(artAlt[a.cover] || '')}">`
+const interactiveAssets = new Map([
+  ['/two-percent/', 'two-percent'],
+  ['/the-wrong-comparison/', 'comparison']
+])
 function layout(content, {title='Ideas', summary=description, url='/', cover, date}={}) {
+  const extra = interactiveAssets.get(url)
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -80,6 +87,7 @@ ${date?`<meta property="og:type" content="article"><meta property="article:publi
 <script src="/assets/app.js?v=2" defer></script>
 ${date?`<link rel="stylesheet" href="/assets/figures.css?v=4">
 <script type="module" src="/assets/figures.js?v=4"></script>`:''}
+${extra ? `<link rel="stylesheet" href="/assets/${extra}.css"><script defer src="/assets/${extra}.js"></script>` : ''}
 </head>
 <body><main class="wrap">${content}</main>
 <footer class="wrap"><span>© ${new Date().getUTCFullYear()} Conan Yi</span>${date?'<a href="/">All essays</a>':theme}</footer>

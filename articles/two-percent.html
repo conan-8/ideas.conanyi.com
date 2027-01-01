@@ -1,0 +1,140 @@
+<p class="lead">I think the most valuable thing an AI agent will ever hear me say is “I don’t care.”</p>
+
+<p>Imagine I’ve worn through my running shoes. I ask my agent to order another pair. Same model, same size, same color. It finds them at two stores for $120 each. Both can get them to me by Friday.</p>
+
+<p><em>“Which store do you prefer?”</em></p>
+
+<p>I don’t care. Pick one.</p>
+
+<p>Now imagine you own one of those stores. You’ve got a customer standing at the checkout with his card out. He’s already picked the shoes. He’s agreed to the price. The only decision left is whether you get his money or the guy across the street does.</p>
+
+<p>Would you pay $2.40 to have that decision go your way?</p>
+
+<figure class="plate tp" id="checkout">
+<figcaption><small>01 &nbsp; / &nbsp; The invisible auction</small><b>One pair of shoes. Two receipts.</b>In this simulation, the store offering the higher commission gets the order.</figcaption>
+<div class="tp-ticket">
+<div class="tp-line"><strong>Running shoes</strong><strong>$120.00</strong></div>
+<div class="tp-line"><span>Delivery by Friday</span><span>Free</span></div>
+<div class="tp-line"><span>Assistant fee</span><span>$0.00</span></div>
+<div class="tp-line tp-total"><strong>You pay</strong><strong>$120.00</strong></div>
+</div>
+<button class="action" aria-expanded="false" aria-controls="bids">See what the store pays</button>
+<div id="bids" hidden>
+<div class="tp-pair">
+<label>Store A <strong>1.5%</strong><input type="range" aria-label="Store A commission" min="0" max="4" step=".5" value="1.5"><span>$1.80</span></label>
+<label>Store B <strong>2%</strong><input type="range" aria-label="Store B commission" min="0" max="4" step=".5" value="2"><span>$2.40</span></label>
+</div>
+<output aria-live="polite"></output>
+</div>
+</figure>
+
+<p>Two percent. Small enough that I probably wouldn’t bother walking across the street to save it myself. Big enough that somebody might build an entire company around collecting it.</p>
+
+<h2>The part I’d happily give away</h2>
+
+<p>I’ve been building a browser agent, so I spend a lot of time thinking about the difference between asking a computer a question and letting it do something for me.</p>
+
+<p>Take a trip to CES, the big tech show in Las Vegas. Say I’m trying to line up meetings with a bunch of companies. One wants to send me gear. Another wants to talk about a sponsorship. A third asks if I’m free at 2:30 on Thursday.</p>
+
+<p>My calendar says yes. My 2:00 meeting ends at 2:30.</p>
+
+<p>At a different hotel.</p>
+
+<p>That’s the kind of stupid little detail I’d love an agent to catch. To do it, it has to find the address buried in an email, check my calendar, figure out how long it takes to get across town and suggest a time I can actually make.</p>
+
+<p>And that’s how I go from “I’d never let an AI read my inbox” to “Can you check the other thread, too?”</p>
+
+<figure class="plate tp" id="inbox">
+<figcaption><small>02 &nbsp; / &nbsp; The trade</small><b>How much of your week would you hand over?</b>Try delegating a few jobs from an imagined 40-hour week. You still have to review the work.</figcaption>
+<div class="tp-jobs">
+<button aria-pressed="false" data-hours="10" data-review="1.5"><span>Sort incoming offers<small>Inbox</small></span><strong>10 h</strong></button>
+<button aria-pressed="false" data-hours="8" data-review="1"><span>Update the sponsor list<small>Files and spreadsheets</small></span><strong>8 h</strong></button>
+<button aria-pressed="false" data-hours="9" data-review="1.5"><span>Follow up with companies<small>Contacts and outgoing mail</small></span><strong>9 h</strong></button>
+<button aria-pressed="false" data-hours="7" data-review="1"><span>Schedule meetings<small>Calendar</small></span><strong>7 h</strong></button>
+<button aria-pressed="false" data-hours="6" data-review="1"><span>Book rooms and rides<small>Location and payment details</small></span><strong>6 h</strong></button>
+</div>
+<div class="meter"><span style="width:100%"></span></div>
+<div class="actions"><output>40 hours left for you.</output><button class="action">Delegate all</button></div>
+</figure>
+
+<p>Give me a single permission screen asking for my email, contacts, calendar, location and credit card, and I’m going to close it. Ask me for each one separately, right when I need to get something done, and you might end up with all five by lunch.</p>
+
+<h2>Who gets the first try?</h2>
+
+<p>Suppose I build a better agent than the one that comes with your phone. How much better does mine have to be for you to go through all those permission screens again?</p>
+
+<p>That’s the part I’d worry about if I were competing with Google, Apple or Microsoft. They already make the software where a lot of these decisions start. Even if my agent can work out the perfect time for that meeting, it still needs a way to put it on your calendar.</p>
+
+<figure class="plate tp" id="doors">
+<figcaption><small>03 &nbsp; / &nbsp; The default</small><b>Same intelligence, different access</b>Imagine you run the platform. Switch on a rule to see how it affects an outside agent.</figcaption>
+<div class="tp-rules">
+<button aria-pressed="false">Make your agent the default</button>
+<button aria-pressed="false">Charge outsiders for calendar access</button>
+<button aria-pressed="false">Block outside calendar edits</button>
+</div>
+<div class="tp-pair"><div>Built-in agent<strong>Booked</strong><span>One request, no extra fee.</span></div><div aria-live="polite">Outside agent<strong>Booked</strong><span>One request, no extra fee.</span></div></div>
+</figure>
+
+<p>It makes me look at the race to build AI phones, glasses and other hardware a little differently. If you own the device, you get a shot at being the first one I ask. And once I trust you enough to say “pick one,” you get to decide where the money goes.</p>
+
+<h2>How much is “I don’t care” worth?</h2>
+
+<p>Here’s my bet for 2027. I think a single consumer agent could reach 100 million daily users. Maybe it’s Gemini. Maybe it’s something most of us haven’t tried yet. I think it could be free to use, or close to it. Say, five dollars a month.</p>
+
+<p>Imagine trying to convince me to pay five dollars a month for an assistant that orders my shoes. I’d have to think about how often I buy shoes.</p>
+
+<p>Now add groceries, a birthday present, a replacement laptop charger and the hotel room for that trip. If I route $250 a month through the agent and the stores pay it two percent, there’s the five dollars.</p>
+
+<figure class="plate tp" id="scale">
+<figcaption><small>04 &nbsp; / &nbsp; The arithmetic</small><b>Build a $5 subscription</b>Try changing how much you spend through the agent and how many people use it to shop.</figcaption>
+<label class="tp-line" for="spending">Monthly spending per buyer<strong>$250</strong></label>
+<input type="range" id="spending" min="0" max="1000" step="25" value="250">
+<label class="tp-line" for="buyers">Buyers out of 100 million users<strong>100 million</strong></label>
+<input type="range" id="buyers" min="0" max="100" value="100">
+<div class="tp-pair"><div>Per buyer each month<strong>$5.00</strong></div><div>Annual commissions<strong>$6 billion</strong></div></div>
+<output aria-live="polite"></output>
+</figure>
+
+<p>Getting to $6 billion a year at $250 a month takes a pretty generous assumption. Every single one of those 100 million users has to shop through the agent. Plenty of people might happily let it draft an email and draw the line at handing over their card.</p>
+
+<p>Even if only one in ten shops through it, at the same $250 a month that’s $600 million a year in commissions. How much of that survives the cost of running the agent is a separate question.</p>
+
+<h2>What if I do care?</h2>
+
+<p>I’ve been a little unfair to the agent. In the example I gave it, the shoes, the price and the delivery date were identical. If I genuinely don’t care, letting a store pay for my assistant sounds like a pretty good deal.</p>
+
+<p>So change one detail.</p>
+
+<p>Store A lets me return the shoes at the mall on my way home. Store B makes me print a label, find a box and pay $9 for shipping. Store B offers the higher commission.</p>
+
+<p>I didn’t mention returns when I asked for the shoes. I also didn’t mention that I’d rather spend nine dollars on lunch than on mailing a pair of shoes back to a warehouse.</p>
+
+<p>When I shop for myself, I might notice the return policy while I’m looking for my size. When the agent shops for me, I might never see the other store at all.</p>
+
+<p class="takeaway">I said I didn’t care because I thought the two offers were <em>the same.</em></p>
+
+<p>That’s what I’d want to know about a shopping agent. If a store pays it to win my order, who’s paying it to point out the reason I might want to shop somewhere else?</p>
+
+<h2>The part I can’t quite reconcile</h2>
+
+<figure class="plate tp" id="split">
+<figcaption><small>05 &nbsp; / &nbsp; A day with an agent</small><b>Would you keep it?</b>Follow the same person through a hypothetical day.</figcaption>
+<div class="choices"><button aria-pressed="true">9 am</button><button aria-pressed="false">12:30 pm</button><button aria-pressed="false">5 pm</button><button aria-pressed="false">9 pm</button></div>
+<output aria-live="polite"></output>
+</figure>
+
+<p>I can see myself being furious about that nine-dollar return fee and still asking the very same agent to get me out of paying it.</p>
+
+<p>It’s easy to hate what AI is doing to the world right up until it clears your inbox.</p>
+
+<p>That’s why I think we could see a major protest against AI in 2027 even as daily use takes off. People can have good reasons to worry about their jobs, their privacy and who gets to influence what they buy. They can also have a train to catch and six unread emails about a meeting that got moved again.</p>
+
+<p>I can picture someone on the way to that protest pulling out their phone to ask their agent which train to take.</p>
+
+<p>And if the agent gives them two equally good routes?</p>
+
+<p class="closing">I don’t care. Pick one.</p>
+
+<details class="sources"><summary>Assumptions and calculations</summary>
+<p>The stores, bids, platform rules and schedule are hypothetical. The five jobs add up to 40 hours of manual work or six hours of review in this example. The controls only change the illustration.</p>
+<p>The commission model assumes a flat 2% on completed purchases. Annual commissions equal monthly spending per buyer × 0.02 × 12 × buyers. The buyer count is adjustable because daily use and monthly shopping are different measures. The adoption and protest predictions are my own.</p></details>

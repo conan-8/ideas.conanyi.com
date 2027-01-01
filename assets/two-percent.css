@@ -1,0 +1,32 @@
+.tp{--wash:color-mix(in srgb,var(--accent) 7%,var(--paper))}
+.tp-line,.tp-jobs button,.tp-rules button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.tp strong{font-weight:600;color:var(--ink)}
+.tp-line strong,.tp-jobs strong{white-space:nowrap}
+.tp-ticket{padding:18px 21px;background:var(--soft);border-radius:9px;margin-bottom:16px}
+.tp-ticket .tp-line{padding:4px 0}
+.tp-ticket .tp-total{padding-top:15px;border-top:1px dashed var(--muted);margin-top:11px;font-size:19px}
+.tp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.tp-pair>*{padding:16px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.tp-pair strong{display:block;font:500 clamp(23px,3vw,32px)/1.15 var(--serif);margin-top:10px;letter-spacing:-.03em}
+.tp .winning,.tp-jobs button[aria-pressed=true],.tp-rules button[aria-pressed=true]{background:var(--wash);border-color:var(--accent)}
+.tp .winning strong,#scale strong{color:var(--label)}
+.tp input{width:100%;accent-color:var(--accent);cursor:pointer;margin:6px 0;min-height:30px}
+.tp output{color:var(--ink);line-height:1.55;min-height:0}
+.tp>output,#bids output{margin-top:18px}
+.tp-jobs,.tp-rules{display:grid;gap:7px}
+.tp-jobs button,.tp-rules button{width:100%;border:1px solid var(--line);padding:12px 16px;border-radius:8px;color:var(--ink)}
+.tp-jobs button:before,.tp-rules button:after{content:'+';border:1px solid var(--line);border-radius:50%;width:22px;line-height:22px;text-align:center;flex:none}
+.tp-jobs button[aria-pressed=true]:before,.tp-rules button[aria-pressed=true]:after{content:'✓';background:var(--accent);border-color:var(--accent);color:#151515}
+.tp-jobs span{flex:1}
+.tp-jobs small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.tp .meter{margin-top:22px}
+#split output{font:450 24px/1.35 var(--serif);background:var(--soft);border-radius:8px;padding:22px;min-height:6em}
+@media(max-width:600px){
+.tp-pair{gap:7px}.tp-pair>*{padding:12px;font-size:13px}
+.tp-jobs button,.tp-rules button{padding:9px;gap:8px;font-size:14px}
+.tp-ticket{padding:12px}
+#split .choices{display:grid;grid-template-columns:1fr 1fr}
+#split output{font-size:21px;padding:16px}
+#doors .tp-pair strong{font-size:21px}
+#inbox .actions{align-items:flex-start;flex-direction:column}
+}

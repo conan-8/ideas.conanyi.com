@@ -2,6 +2,8 @@
 
 [ideas.conanyi.com](https://ideas.conanyi.com) is Conan Yi’s collection of interactive essays.
 
+- [Two Percent](https://ideas.conanyi.com/two-percent/) · January 2, 2027
+- [The Wrong Comparison](https://ideas.conanyi.com/the-wrong-comparison/) · December 31, 2026
 - [The Invisible Race](https://ideas.conanyi.com/the-invisible-race/) · December 23, 2026
 - [Fixing the Harness](https://ideas.conanyi.com/fixing-the-harness/) · November 25, 2026
 
@@ -32,4 +34,4 @@ This repository is public. Keep unfinished work in the ignored local `drafts/` f
 
 GitHub Pages serves `dist/` through GitHub Actions. Cloudflare points the `ideas` CNAME to `conan-8.github.io`. The repository’s Pages settings control the custom domain and HTTPS.
 
-[Artwork notes](ARTWORK.md) document the three original illustrations. Newsreader and DM Sans are bundled via Fontsource with their licenses.
+[Artwork notes](ARTWORK.md) document the four original illustrations. Newsreader and DM Sans are bundled via Fontsource with their licenses.

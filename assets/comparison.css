@@ -1,0 +1,42 @@
+.wc{--tint:color-mix(in srgb,var(--accent) 8%,var(--paper))}
+.wc .action{white-space:normal}
+.wc output{color:var(--ink);font-size:15px;min-height:0}
+.wc output:empty{display:none}
+.wc-bars{display:grid;gap:17px;margin:25px 0}
+.wc-bars div{display:grid;align-items:center;grid-template-columns:62px 1fr 28px;gap:12px;font-size:16px}
+.wc-bars i{background:var(--soft);height:20px;border-radius:3px}
+.wc-bars u{display:block;height:100%;border-radius:3px;background:var(--muted);transform-origin:left}
+.wc-bars div:nth-child(2) u{background:var(--accent)}
+.wc-bars strong{color:var(--ink);text-align:right}
+#solo u{background:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.wc-bars u{animation:fillbar .55s ease-out both}}
+@keyframes fillbar{from{transform:scaleX(0)}}
+.wc-workbench{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;background:#20211f;color:#f5ede2;border-radius:10px;overflow:hidden;margin:0 0 20px}
+.wc-readout{display:grid;padding:14px 10px;text-align:center}
+.wc-readout strong{font:500 clamp(26px,4vw,40px)/1.1 var(--serif);margin:5px 0 12px}
+.wc-readout span{color:#e1dcd4;font-size:14px}
+.wc-readout #fit{font-size:15px;font-weight:600;color:#a9dec3}
+.wc-readout #fit.outside{color:#ff956e}
+#turn input{width:100%;cursor:pointer;accent-color:var(--accent);height:32px;margin:0}
+#turn .action{margin-left:auto}
+.wc .choices{flex-wrap:wrap}
+.wc .choices .action{background:var(--ink);color:var(--bg);border-color:transparent}
+.wc .choices .action:hover{background:var(--label)}
+#case-name,#scenario{color:var(--ink);font:450 23px/1.34 var(--serif);margin:20px 0}
+#scenario>div{margin-top:15px;padding:16px 18px;background:var(--soft);border-radius:8px}
+#scenario>div+div{background:var(--tint)}
+#scenario small,#case-name small{font:600 13px/1.4 DM,sans-serif;display:block;color:var(--label);margin-bottom:7px}
+#judgment .action{margin-top:15px}
+#judgment .choices button{flex:1}
+#judgment .choices button:disabled{cursor:default}
+.wc details p{margin:8px 0}
+@media(max-width:540px){
+.wc-workbench{grid-template-columns:1fr}
+.wc-readout{grid-template-columns:1fr 1fr;align-items:center;padding:12px;background:#2c2e2a}
+.wc-readout strong{grid-row:2;font-size:26px;margin-bottom:4px}
+.wc-readout #fit{grid-column:1/-1}
+#turn .choices button{padding:8px 11px}
+#fields .choices{display:grid;grid-template-columns:repeat(2,1fr)}
+#case-name,#scenario{font-size:20px}
+.wc-bars div{gap:6px;font-size:14px}
+}
