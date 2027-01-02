@@ -6,8 +6,8 @@
     const row=get('solo')
     row.hidden=!row.hidden
     toggle.setAttribute('aria-expanded',!row.hidden)
-    toggle.textContent=row.hidden?'Show the third score':'Hide the third score'
-    chart.querySelector('output').textContent=row.hidden?'With AI, I got 22 more tasks right.':'AI helped me by 22. I cost the AI seven.'
+    toggle.textContent=row.hidden?'Show AI alone':'Hide AI alone'
+    chart.querySelector('output').textContent=row.hidden?'With AI, I got 22 more tasks right.':'Together we got 84 right. The AI alone got 91.'
   }
   const angle=get('angle'), sweep=get('sweep'), robot=get('robot')
   const verdict=get('turn').querySelector('output')
@@ -83,7 +83,7 @@
   }
   buttons.forEach((b,k)=>b.onclick=()=>{
     buttons.forEach(btn=>{btn.disabled=true;btn.setAttribute('aria-pressed',btn===b)})
-    test.querySelector('output').textContent=(k===cases[i][1]?'You called it. ':'It went the other way. ')+cases[i][2]
+    test.querySelector('output').textContent=(k===cases[i][1]?'You’re right. ':'You’re wrong. ')+cases[i][2]
     next.textContent=i?'Try again':'Next assignment'
     next.hidden=false
   })
@@ -108,4 +108,11 @@
   reveal.onclick=()=>{shown=!shown;show()}
   tabs.forEach((b,k)=>b.onclick=()=>{field=k;shown=false;show()})
   show()
+}
+
+const route = document.getElementById('route')
+const routeButton = route.querySelector('button')
+routeButton.onclick = () => {
+  const moving = route.classList.toggle('started')
+  routeButton.textContent = moving ? 'Reset robot' : 'Start the match'
 }

@@ -1,48 +1,46 @@
 <p class="lead">I can make a pretty convincing case that AI makes me a better engineer. I’m a little less comfortable trying to prove that I make the AI a better engineer.</p>
 
-<p>It took me a while to realize those were two different questions.</p>
+<p>Every time I see a headline about AI beating a human at something, I have the same objection. Why does the person have to work alone? If I’m sitting at my laptop trying to figure out why a robot won’t turn, of course I’m going to use the AI.</p>
 
-<p>Every time I see a headline about an AI beating people at something, I have the same objection. Why does the person in this competition have to work alone? If I’m sitting at my laptop trying to figure out why a robot won’t turn, I’m going to use every tool I have. That includes the AI.</p>
+<p>So suppose we try the same 100 engineering problems three ways. I try them on my own, I try them with AI, and the AI tries them on its own.</p>
 
-<p>So let me enter the competition with it. I like my chances a lot better.</p>
-
-<p>There’s just one more person I’d like to keep out of the room. Whoever asks how the AI did without me.</p>
+<p>If I want to know whether I should use AI, I compare the first two scores. If I want to know whether the AI could use <em>my</em> help, I have to compare the last two.</p>
 
 <figure class="plate wc" id="missing-bar">
-<figcaption><small>01 &nbsp; / &nbsp; The missing comparison</small><b>Did I help?</b>Suppose we tried the same 100 tasks three ways. These are made-up scores.</figcaption>
+<figcaption><small>01 &nbsp; / &nbsp; The missing comparison</small><b>Did I help?</b>Correct answers out of 100. The scores are made up.</figcaption>
 <div class="wc-bars">
-<div><span>Me</span><i><u style="width:62%"></u></i><strong>62</strong></div>
+<div><span>Me alone</span><i><u style="width:62%"></u></i><strong>62</strong></div>
 <div><span>Me + AI</span><i><u style="width:84%"></u></i><strong>84</strong></div>
-<div id="solo" hidden><span>AI</span><i><u style="width:91%"></u></i><strong>91</strong></div>
+<div id="solo" hidden><span>AI alone</span><i><u style="width:91%"></u></i><strong>91</strong></div>
 </div>
-<button class="action" aria-expanded="false" aria-controls="solo">Show the third score</button>
+<button class="action" aria-expanded="false" aria-controls="solo">Show AI alone</button>
 <output aria-live="polite">With AI, I got 22 more tasks right.</output>
 </figure>
 
-<p>I love that first graph. I’d put it in a presentation. I’d probably make the orange bar animate on the way in.</p>
+<p>Going from 62 on my own to 84 with AI is the kind of result I’d put in a presentation. I’d probably make the orange bar animate on the way in.</p>
 
-<p>The third bar ruins my slide.</p>
+<p>Then someone in the audience asks how many the AI got right on its own.</p>
 
-<p>With the AI’s help, I got 22 more answers right. With my help, the AI got seven fewer right. Both things can be true at once.</p>
+<p>In this example, 91. I got 22 more problems right by bringing AI onto my team. The AI got seven fewer by bringing me onto its team.</p>
 
-<p>That’s a fairly uncomfortable way to think about a tool I use every day. It also gives me a much more interesting question to work on.</p>
+<p>That last number is the one I’d want to spend the rest of the afternoon figuring out.</p>
 
 <p class="takeaway">What actually gets better <em>because I’m there?</em></p>
 
-<h2>Can this robot turn?</h2>
+<h2 id="starting-square">The starting square</h2>
 
-<p>Here’s a problem I like because you can check the answer with a ruler and a piece of cardboard.</p>
+<p>Imagine we’re at a robotics competition. Our robot has to face the scoring area on its right before it can shoot a ball. I’ve programmed it to turn 90 degrees as soon as the buzzer goes off.</p>
 
-<p>Imagine a little rectangular robot, 16 inches long and 9 inches wide. It’s sitting in the middle of an 18-inch square. It needs to turn 90 degrees in place without crossing the tape around the square.</p>
+<p>There’s an 18-inch square marked out in tape on the field. The rule says our entire robot has to fit inside it <em>at the start of the match</em>. Our robot is 16 inches long and 9 inches wide, so we’ve got room to spare.</p>
 
-<p>It fits at the start. Obviously it fits at the end. I’d worry about halfway through the turn, when the corners stick out. So I ask an AI how wide the robot is at 45 degrees.</p>
+<p>As I’m sketching out that first turn on my laptop, I start worrying about whether the corners will swing over the tape. Halfway through looks like the tightest squeeze, so I ask the AI how much room we need at 45 degrees.</p>
 
-<p>It gives me the right answer. About 17.68 inches.</p>
+<p>It gives me the right answer. About 17.68 inches. I’ve got 18, so I’m feeling pretty good about this.</p>
 
-<p>Do we have enough room?</p>
+<p>Try turning it.</p>
 
 <figure class="plate wc" id="turn">
-<figcaption><small>02 &nbsp; / &nbsp; On the workbench</small><b>Can it make the turn?</b>Drag the slider through the whole turn. The dotted square is 18 inches across.</figcaption>
+<figcaption><small>02 &nbsp; / &nbsp; On the workbench</small><b>Can it turn without crossing the tape?</b>Drag the slider through the whole turn. The dotted square is 18 inches across.</figcaption>
 <div class="wc-workbench">
 <svg viewBox="-125 -125 250 250" role="img" aria-label="A rectangular robot turning inside a square">
 <defs>
@@ -52,7 +50,7 @@
 </defs>
 <rect x="-125" y="-125" width="250" height="250" fill="url(#squares)"/>
 <rect x="-90" y="-90" width="180" height="180" fill="none" stroke="#faf4df" stroke-dasharray="5 4" stroke-width="1.5"/>
-<g id="robot">
+<g id="robot"><g id="chassis">
 <rect x="-80" y="-45" width="160" height="90" fill="#ff692b" fill-opacity=".15" stroke="#ff824e" stroke-width="1.5"/>
 <g id="frame"><rect x="-79" y="-30" width="158" height="60" rx="3" fill="#303338" stroke="#ddd4c4" stroke-width="3"/>
 <path d="M-74-22H74M-74 22H74" stroke="#c9c4b8" fill="none" stroke-width="6"/><path d="M-72-22H72M-72 22H72" stroke="#343535" stroke-width="3" stroke-dasharray="3 5"/>
@@ -61,6 +59,7 @@
 <path d="M-55 0C-58-37-24 30 0 0S55 18 55 0" stroke="#f86b32" fill="none" stroke-width="3"/>
 <path d="M66-8L75 0 66 8" stroke="#f86b32" stroke-width="3" fill="none"/></g>
 <circle r="10" fill="#ff6325"/><circle r="4" fill="#f8ead7"/>
+</g>
 </g>
 <g id="over" fill="#ff9255"></g>
 </svg>
@@ -77,45 +76,56 @@
 
 <p>I like to imagine explaining to my teammates that the robot will fit beautifully at 45 degrees if we can just get it through 29.</p>
 
-<p>Here’s the embarrassing part. I could spend ten minutes double-checking the AI’s calculation by hand and still build a robot that hits the wall. I was the one who picked 45 degrees.</p>
+<p>I could spend ten minutes checking the AI’s math by hand and still miss the problem. I’m the one who told it to check 45 degrees. If I’d asked it to check the whole turn, it might have caught the problem right away.</p>
 
-<p>Give a capable model the whole problem and it might spot the diagonal immediately. In that case, my very thoughtful contribution was to turn a question it could answer into one that would get us in trouble.</p>
+<h2>Why are we turning in there?</h2>
 
-<h2>The thing I left out of the prompt</h2>
+<p>So now I’m at the workbench with a teammate, trying to figure out how much of the frame we can cut off without having to move the motors. He looks over at the field.</p>
 
-<p>Now imagine a teammate walks over, looks at the drawing and says, “Why are we trying to turn inside the square?”</p>
+<p><em>“Can’t we just drive out of the square first?”</em></p>
 
-<p>It turns out the robot only has to <em>start</em> inside it. Once the match begins, it can drive straight out and turn in open space.</p>
+<p>I read the rule again. We only have to fit inside the square at the start. Somehow I’ve spent the last ten minutes treating a strip of tape like a brick wall. We can drive straight out, turn in open space and take the shot from there.</p>
+
+<div class="route" id="route">
+<svg viewBox="0 0 510 238" role="img" aria-label="The robot starts inside the taped square, drives straight out, then turns right in open space.">
+<rect width="510" height="238" rx="9" fill="#20211f"/>
+<rect width="510" height="238" rx="9" fill="url(#squares)"/>
+<rect x="24" y="38" width="180" height="180" fill="none" stroke="#faf4df" stroke-width="2" stroke-dasharray="5 5"/>
+<g fill="#faf4df" font-size="15" text-anchor="middle" font-family="DM,sans-serif"><text x="114" y="24">Starting square</text><text x="381" y="24">Open field</text></g>
+<path d="M114 128H381" stroke="#fa8756" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="M271 117l12 11-12 11" stroke="#fa8756" stroke-width="4" fill="none"/>
+<g transform="translate(114 128)"><g class="drive"><use href="#chassis"/></g></g>
+</svg>
+<button type="button" class="action">Start the match</button>
+</div>
 
 <p>We’ve just saved ourselves an afternoon of trying to shave half an inch off a perfectly good robot.</p>
 
-<p>These are two versions of an imaginary problem. I changed one rule on purpose. If you felt a little cheated, good. That’s how much of the problem was missing from the drawing.</p>
+<p>What I like about my teammate’s question is that he could’ve asked it without knowing a single thing about trigonometry. He looked up from the drawing long enough to see all that empty floor.</p>
 
-<p>When I’m building something, I get to walk over to the field, read the rules, ask the person who designed the intake why it sticks out that far, and find out which parts we already cut. If I bring any of that back to the conversation, the answer can change.</p>
+<p>When I’m building something, I get to walk over to the field, read the rules, ask the person who designed the intake why it sticks out that far, and find out which parts we already cut. The AI can reason about any of that if I give it the chance. In this case, all I gave it was a rectangle and an angle.</p>
 
-<p>If all I bring back is “are you sure?”, I’m less optimistic.</p>
+<h2 id="working-together">Does working together beat the AI alone?</h2>
 
-<h2>What the third bar looks like in real life</h2>
+<p>I made up the scores at the beginning. But researchers at MIT went looking for experiments that had actually run the comparison all three ways. They found <a href="https://www.nature.com/articles/s41562-024-02024-1">106 studies</a> where they could compare people alone, AI alone and people working with AI on the same task.</p>
 
-<p>In 2024, Michelle Vaccaro, Abdullah Almaatouq and Thomas Malone published a <a href="https://www.nature.com/articles/s41562-024-02024-1">review of 106 experiments</a> that included all three groups. On average, people working with AI did better than people working alone. But the combination fell short of whichever solo performer was stronger on that task.</p>
+<p>On average, adding AI helped people. But when the researchers compared the team with the stronger solo performer on each task, the team came out behind overall.</p>
 
-<p>They also found that the pairing fared better on creative tasks than on decisions. I can see why. If I ask for ten ways to redesign the chassis, I can throw nine away. If I ask whether to cut the metal, I get one shot at being right.</p>
+<p>The kind of work mattered. Teams fared better on creative tasks than on decisions. That makes sense to me at the workbench. If I ask for ten ways to redesign the frame, I can throw nine away. If I’m deciding whether to cut the metal, I get one shot at being right.</p>
 
-<p>The frustrating part is how hard it is to guess which jobs a model will handle well. Stanford’s <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance">2026 AI Index</a> puts two results side by side. Gemini Deep Think earned a gold-medal score at the 2025 International Mathematical Olympiad. On a separate test of reading analog clocks, the best model reported got 50.6% right.</p>
-
-<p>Those are different tests of different systems. Still, if you’d asked me which skill we’d get working first, I would’ve put a lot of money on the clock.</p>
+<p>So how good are we at guessing when to bring AI in? In a separate experiment, consultants got two very different kinds of assignments. Here’s what I’d have liked to predict before seeing the results.</p>
 
 <figure class="plate wc" id="judgment">
-<figcaption><small>03 &nbsp; / &nbsp; The jagged frontier</small><b>Would you give them AI?</b>Researchers worked with 758 consultants at Boston Consulting Group. Predict what happened on each kind of assignment.</figcaption>
+<figcaption><small>03 &nbsp; / &nbsp; The consulting experiment</small><b>Would you give them AI?</b>Researchers worked with 758 consultants at Boston Consulting Group. Predict what happened on each kind of assignment.</figcaption>
 <div id="case-name"></div>
 <div class="choices"><button>It helped</button><button>It hurt</button></div>
 <output aria-live="polite"></output>
 <button class="action" hidden>Next assignment</button>
 </figure>
 
-<p>In that <a href="https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle">consulting experiment</a>, the tool made people faster on some assignments and more likely to get another one wrong. There’s a limit to what it can tell us, though. It compared consultants who had access to AI with consultants who didn’t.</p>
+<p>In that <a href="https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle">consulting experiment</a>, the researchers compared people working alone with people using GPT-4. That tells me when the consultants benefited from having the AI around. To find out whether the AI benefited from having the consultants around, I’d also want to see how it did on those assignments by itself.</p>
 
-<p>Notice which bar is missing.</p>
+<p>That’s the score I keep forgetting to ask for.</p>
 
 <h2>What would you catch?</h2>
 
@@ -155,7 +165,7 @@
 <p class="closing">Turn it.</p>
 
 <details class="sources"><summary>Research and assumptions</summary>
-<p>The opening scores are fictional. The robot, rule change, and examples in the last exercise are thought experiments. The interactive turn models a rigid rectangle rotating around its center.</p>
+<p>The opening scores are fictional. The competition and its starting rule are hypothetical, as are the examples in the last exercise. The interactive turn models a rigid rectangle rotating around its center.</p>
 <p>Vaccaro, Almaatouq and Malone, <a href="https://doi.org/10.1038/s41562-024-02024-1">When combinations of humans and AI are useful</a> (2024). See also the <a href="https://cci.mit.edu/empirical-studies-of-collective-intelligence/">MIT Center for Collective Intelligence summary</a>. The averages describe the experiments in the review, not a prediction about a particular job.</p>
 <p>Dell’Acqua and colleagues, <a href="https://www.hbs.edu/ris/download.aspx?name=24-013.pdf">Navigating the Jagged Technological Frontier</a> (2023 working paper). The quiz compares speed on one set of tasks and correctness on another. The study used GPT-4.</p>
-<p><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance">Stanford AI Index 2026, Technical Performance</a>. The Olympiad and ClockBench results are snapshots from separate evaluations, not scores on a shared scale.</p></details>
+</details>
