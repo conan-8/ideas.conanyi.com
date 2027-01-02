@@ -2,7 +2,11 @@
 
 <p>For one thing, the AI has no idea how much our wheels slip on that particular floor. Neither do I until we run it.</p>
 
-<p>That’s why I have a hard time answering a question like “Is AI good at robotics?” I can give it the wheel diameter and the distance between the wheels and ask it to calculate how far each wheel should travel. Predicting where the robot will actually stop takes data from the field.</p>
+<p>While developing <a href="https://crazyagent.ai">Crazy Agent</a>, I’ve been thinking about how strange it is to call a task “easy.” Imagine watching a browser agent write a working script to organize a spreadsheet, then spend the next minute trying to dismiss a popup that’s covering the Save button.</p>
+
+<p>If I were doing that job myself, I’d spend almost all my time on the script. I wouldn’t even remember closing the popup.</p>
+
+<p>That unevenness is useful. It means the part that costs me an afternoon might be the part I can hand off. But first I need to know which part it is.</p>
 
 <p>When I’m trying to figure out where AI is useful, I want to see the same task done three ways. I do it alone, the AI does it alone, and we do it together.</p>
 
@@ -23,6 +27,23 @@
 
 <p>Now I’d want to pull up the individual problems. Which answers did I correct? Which ones were fine until I got involved? The scores give me the difference, but they don’t tell me what I should do differently next time.</p>
 
+<h2 id="uneven">Where the mistakes are</h2>
+
+<p>Say our robotics team has an hour to fix a mechanism before a match. I want to know whether the motor can lift the arm. I can give a model the weight, the distance from the pivot to the center of mass and the gear ratio. It can work through the torque calculation and give me a table of alternatives while I’m still looking for my calculator.</p>
+
+<p>What it can’t see from those numbers is that the spare motor is already on the drivetrain. Or that the screw we’d have to remove to get it out is behind the battery mount. The moment somebody suggests taking apart a working robot an hour before a match, I’m going to have a few more questions.</p>
+
+<figure class="plate wc" id="radar">
+<figcaption><small>02 &nbsp; / &nbsp; Uneven abilities</small><b>One robot, six different jobs</b>Compare the profiles, then give the AI the information the team has. Farther out means better at that task in this hypothetical example.</figcaption>
+<div class="choices" role="group" aria-label="Show or hide profiles"><button aria-pressed="true">Human</button><button aria-pressed="true">AI</button><button aria-pressed="false">Human + AI</button></div>
+<svg viewBox="0 0 420 342" role="img" aria-label="Illustrative radar chart of six robotics tasks. Exact ratings are in the table below."></svg>
+<label class="context"><input type="checkbox"> Give the AI the rulebook, parts list and test logs</label>
+<output aria-live="polite"></output>
+<details><summary>Illustrative ratings · 0 to 5</summary><table><thead><tr><th>Task</th><th>Human</th><th>AI</th><th>Team</th></tr></thead><tbody></tbody></table><p>I made up these ratings to illustrate the effect of missing information. The shaded area changes with the arrangement of the axes, so it isn’t an overall intelligence score.</p></details>
+</figure>
+
+<p>Try switching the parts list on and off. If the AI stops recommending a motor we don’t have, I’ve learned something about the way I described the job. I’m still going to put the arm under load and see if it lifts.</p>
+
 <h2 id="starting-square">The starting square</h2>
 
 <p>Let’s say we’re at a robotics competition. Our robot starts in an 18-inch square marked out with tape. The rule is that the entire robot has to fit inside the square when the match starts.</p>
@@ -34,7 +55,7 @@
 <p>It works out to 17.68 inches in both directions. That leaves about a sixth of an inch on either side. Try dragging the slider back from 45 degrees toward zero.</p>
 
 <figure class="plate wc" id="turn">
-<figcaption><small>02 &nbsp; / &nbsp; On the workbench</small><b>Can it turn without crossing the tape?</b>Drag the slider through the whole turn. The dotted square is 18 inches across.</figcaption>
+<figcaption><small>03 &nbsp; / &nbsp; On the workbench</small><b>Can it turn without crossing the tape?</b>Drag the slider through the whole turn. The dotted square is 18 inches across.</figcaption>
 <div class="wc-workbench">
 <svg viewBox="-125 -125 250 250" role="img" aria-label="A rectangular robot turning inside a square">
 <defs>
@@ -110,7 +131,7 @@
 <p>In a separate experiment, 758 consultants at Boston Consulting Group worked on two types of assignments. Some had access to GPT-4 and others didn’t. See if you can predict where it helped.</p>
 
 <figure class="plate wc" id="judgment">
-<figcaption><small>03 &nbsp; / &nbsp; The consulting experiment</small><b>What changed with AI?</b>Choose an answer for each assignment.</figcaption>
+<figcaption><small>04 &nbsp; / &nbsp; The consulting experiment</small><b>What changed with AI?</b>Choose an answer for each assignment.</figcaption>
 <div id="case-name"></div>
 <div class="choices"><button>It helped</button><button>It hurt</button></div>
 <output aria-live="polite"></output>
@@ -121,14 +142,14 @@
 
 <h2>Where I’d put the check</h2>
 
-<p>I’ve run into a similar problem while developing <a href="https://crazyagent.ai">Crazy Agent</a>, my browser agent. Say I ask it to put a meeting on my calendar. I’d happily let it find the date, fill out the form and send the invitation. If I have to sit there watching it click every button, I’ve basically invented a slower way to use my calendar.</p>
+<p>Say I ask Crazy Agent to put a meeting on my calendar. I’d happily let it find the date, fill out the form and send the invitation. If I have to sit there watching it click every button, I’ve basically invented a slower way to use my calendar.</p>
 
 <p>But suppose the email says “let’s do three.” I’m in Toronto. The other person is in Vancouver. Whose three?</p>
 
 <p>The agent can do the time conversion perfectly and still put the meeting three hours off. I want it to stop once, ask which time zone we meant and handle the rest.</p>
 
 <figure class="plate wc" id="fields">
-<figcaption><small>04 &nbsp; / &nbsp; Try the comparison</small><b>What do you know that the model doesn’t?</b>Choose a project. See how one missing detail changes the assignment.</figcaption>
+<figcaption><small>05 &nbsp; / &nbsp; Try the comparison</small><b>What do you know that the model doesn’t?</b>Choose a project. See how one missing detail changes the assignment.</figcaption>
 <div class="choices"><button>Robotics</button><button>Software</button><button>Studying</button><button>Business</button></div>
 <div id="scenario" aria-live="polite"></div>
 <button class="action">Reveal the missing detail</button>
@@ -136,18 +157,20 @@
 
 <h2>What I’d test next</h2>
 
-<p>Suppose I’m testing that calendar agent on 100 emails. I’d keep the three scores from the opening graph, but I’d also keep a list of every invitation we got wrong.</p>
+<p>Suppose I’m testing the calendar agent on 100 emails. I’d keep the three scores from the opening graph, but I’d also want a list of every invitation we got wrong.</p>
 
-<p>If most of the mistakes involve time zones, I can change one thing. Whenever the participants are in different time zones and the email doesn’t specify one, the agent asks before it sends the invite.</p>
+<p>If most of the errors involve time zones, I can change one thing. When the participants are in different time zones and the email doesn’t specify one, the agent asks before sending the invite.</p>
 
-<p>Then I’d try it on a fresh set of emails and count two things. How many meetings ended up at the right time? How often did I have to interrupt what I was doing to answer a question?</p>
+<p>Then I’d try it on a fresh set of emails. I’d count how many meetings ended up at the right time and how often the agent interrupted me. I could probably improve the first number by making it ask me to confirm every field. I’d also stop using it.</p>
 
-<p>That second number matters to me. I could make the agent ask me to confirm every field on every invitation. At some point I’d just open the calendar myself.</p>
+<p>I’d run the same experiment on the robotics field. Give the model our rules, parts list and test data. Let it propose a route. Then take that route, change whatever my teammates and I think we can improve, and run both versions ten times from the same starting position.</p>
 
-<p class="closing">If I get one question from the agent, I want it to be “Three in Toronto or three in Vancouver?”</p>
+<p>I’m interested in whether I can design a better robot with AI than it can design on its own.</p>
+
+<p class="closing">And if the answer is no, I’d like to figure out why.</p>
 
 <details class="sources"><summary>Research and assumptions</summary>
-<p>The opening scores are fictional. The competition and its starting rule are hypothetical, as are the examples in the last exercise. The interactive turn models a rigid rectangle rotating around its center.</p>
+<p>The scores in the first two figures are fictional. The competition and its starting rule are hypothetical, as are the examples in the last exercise. The interactive turn models a rigid rectangle rotating around its center.</p>
 <p>Vaccaro, Almaatouq and Malone, <a href="https://doi.org/10.1038/s41562-024-02024-1">When combinations of humans and AI are useful</a> (2024). See also the <a href="https://cci.mit.edu/empirical-studies-of-collective-intelligence/">MIT Center for Collective Intelligence summary</a>. The averages describe the experiments in the review, not a prediction about a particular job.</p>
 <p>Dell’Acqua and colleagues, <a href="https://www.hbs.edu/ris/download.aspx?name=24-013.pdf">Navigating the Jagged Technological Frontier</a> (2023 working paper). The quiz compares speed on one set of tasks and correctness on another. The study used GPT-4.</p>
 </details>

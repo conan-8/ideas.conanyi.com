@@ -52,19 +52,36 @@
     card.querySelector('strong').textContent=blocked?'Blocked':fee?'Paid access':defaulted?'Extra step':'Booked'
     card.querySelector('span').textContent=blocked?'You must add the meeting yourself.':(defaulted?'Open the other app first. ':'One request. ')+(fee?'The developer pays a fee.':'No extra fee.')
   })
-  const scale=document.querySelector('#scale')
-  const [spend,buyers]=scale.querySelectorAll('input')
-  function update(){
-    const fee=spend.valueAsNumber*.02
-    const revenue=fee*12*buyers.valueAsNumber
-    const total=revenue===0?'$0':revenue>=1000?'$'+Number((revenue/1000).toFixed(3))+' billion':'$'+revenue+' million'
-    const labels=['$'+spend.value,buyers.value+' million','$'+fee.toFixed(2),total]
-    scale.querySelectorAll('strong').forEach((el,i)=>el.textContent=labels[i])
-    spend.setAttribute('aria-valuetext',labels[0])
-    buyers.setAttribute('aria-valuetext',labels[1])
-    scale.querySelector('output').textContent=labels[2]+' × 12 months × '+labels[1]+' buyers = '+total+' a year before expenses.'
+  const route=document.querySelector('#ad-route')
+  const modes=[...route.querySelectorAll('button')]
+  function showRoute(index){
+    modes.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+    const steps=index?['Ask agent','Agent picks','Receipt']:['Search','Sponsored link','I pick','Receipt']
+    route.querySelector('#shop-path').innerHTML=steps.map(t=>'<span>'+t+'</span>').join('')
+    route.querySelector('.money strong').textContent=index?'AI company':'Ad platform'
+    route.querySelector('output').textContent=index?'The store pays the AI company a commission for sending it the order.':'The store pays the ad platform for my click, even if I leave without buying.'
   }
-  spend.oninput=buyers.oninput=update
+  modes.forEach((b,i)=>b.onclick=()=>showRoute(i))
+  showRoute(0)
+  const scale=document.querySelector('#scale')
+  const inputs=[...scale.querySelectorAll('input')]
+  const money=n=>'$'+n.toFixed(2)
+  const big=n=>{
+    const value=Math.abs(n)
+    return (n<0?'−':'')+'$'+(value>=1000?(value/1000).toLocaleString('en-US',{maximumFractionDigits:5})+' billion':value?value.toLocaleString('en-US',{maximumFractionDigits:3})+' million':'0')
+  }
+  function update(){
+    const [spend,buyers,rate,cost]=inputs.map(i=>i.valueAsNumber)
+    const fee=spend*rate/100
+    const gross=fee*buyers*12, expenses=cost*100*12
+    const balance=gross-expenses
+    const labels=['$'+spend,buyers+' million',rate+'%',money(cost),money(fee),big(gross),big(expenses),big(balance)]
+    scale.querySelectorAll('strong').forEach((el,i)=>el.textContent=labels[i])
+    inputs.forEach((el,i)=>el.setAttribute('aria-valuetext',labels[i]))
+    scale.querySelector('output').textContent=!cost?'Operating cost is set to zero.':(!rate||!buyers)?'There are no commissions to cover the costs.':'To break even, each buyer would need to spend '+money(cost*10000/(buyers*rate))+' per month through the agent.'
+  }
+  inputs.forEach(i=>i.oninput=update)
+  scale.querySelector('button').onclick=()=>{inputs.forEach(i=>i.value=i.defaultValue);update()}
   update()
   const day=document.querySelector('#split'), times=[...day.querySelectorAll('button')]
   const scenes=[

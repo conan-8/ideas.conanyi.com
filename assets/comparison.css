@@ -52,3 +52,18 @@
     100%{transform:translateX(267px) rotate(90deg)}
   }
 }
+#radar{--human:#23698a;--machine:#d94e17;--team:#267357}
+[data-theme=dark] #radar{--human:#74c4fc;--machine:#ff8048;--team:#90d89e}
+#radar svg{max-width:490px;margin:14px auto;color:var(--ink);font:550 15px DM,Arial,sans-serif}
+#radar .choices{justify-content:center}
+#radar .choices button{font-size:13px;padding:9px 12px}
+#radar .choices button:nth-child(1){--c:var(--human)}
+#radar .choices button:nth-child(2){--c:var(--machine)}
+#radar .choices button:nth-child(3){--c:var(--team)}
+#radar button:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+#radar .choices button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--paper));color:var(--ink)}
+#radar .context{display:flex;align-items:center;gap:10px;cursor:pointer;background:var(--soft);color:var(--ink);font-weight:550;padding:13px;border-radius:10px}
+#radar input{flex:none;width:18px;height:18px;accent-color:var(--label)}
+#radar th,#radar td{padding:7px 2px}
+#radar td:last-child,#radar th:last-child{text-align:left}
+@media(max-width:480px){#radar .choices button{padding:8px;font-size:12px}#radar svg{width:108%;max-width:none;margin-left:-4%}}

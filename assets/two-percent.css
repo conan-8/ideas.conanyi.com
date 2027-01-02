@@ -30,3 +30,28 @@
 #doors .tp-pair strong{font-size:21px}
 #inbox .actions{align-items:flex-start;flex-direction:column}
 }
+#ad-route .choices{flex-wrap:wrap}
+#shop-path,.money{display:flex;align-items:center;gap:10px;margin:24px 0}
+#shop-path span{flex:1;text-align:center;color:var(--ink);position:relative;background:var(--soft);border-radius:8px;padding:14px 4px;font-weight:550}
+#shop-path span+span{margin-left:13px}
+#shop-path span+span:before{content:'→';position:absolute;left:-26px;color:var(--muted)}
+.money{color:var(--ink);font-weight:550;padding:16px;background:var(--wash);border-radius:8px}
+.money strong{color:var(--label)}
+.money i{height:2px;flex:1;background:var(--accent);position:relative}
+.money i:after{content:"";position:absolute;right:0;top:-4px;border-left:8px solid var(--accent);border-block:5px solid transparent}
+@media(prefers-reduced-motion:no-preference){
+ #shop-path span{animation:step-in .45s backwards}
+ #shop-path span:nth-child(2){animation-delay:.12s}
+ #shop-path span:nth-child(3){animation-delay:.24s}
+ #shop-path span:nth-child(4){animation-delay:.36s}
+ @keyframes step-in{from{opacity:0;transform:translateY(5px)}}
+}
+#scale .tp-ticket{margin-top:16px}
+#scale .tp-total{flex-wrap:wrap}
+@media(max-width:600px){
+ #shop-path{flex-direction:column;gap:21px}
+ #shop-path span{width:100%;padding:8px}
+ #shop-path span+span{margin:0}
+ #shop-path span+span:before{content:'↓';left:49%;top:-22px}
+ #scale .tp-line{flex-wrap:wrap;gap:5px}
+}

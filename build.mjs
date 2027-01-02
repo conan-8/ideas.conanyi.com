@@ -87,7 +87,7 @@ ${date?`<meta property="og:type" content="article"><meta property="article:publi
 <script src="/assets/app.js?v=2" defer></script>
 ${date?`<link rel="stylesheet" href="/assets/figures.css?v=4">
 <script type="module" src="/assets/figures.js?v=4"></script>`:''}
-${extra ? `<link rel="stylesheet" href="/assets/${extra}.css?v=2"><script defer src="/assets/${extra}.js?v=2"></script>` : ''}
+${extra ? `<link rel="stylesheet" href="/assets/${extra}.css?v=3"><script defer src="/assets/${extra}.js?v=3"></script>` : ''}
 </head>
 <body><main class="wrap">${content}</main>
 <footer class="wrap"><span>© ${new Date().getUTCFullYear()} Conan Yi</span>${date?'<a href="/">All essays</a>':theme}</footer>

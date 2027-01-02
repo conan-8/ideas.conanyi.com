@@ -28,11 +28,33 @@
 </div>
 </figure>
 
-<p>Two percent. Small enough that I probably wouldn’t bother walking across the street to save it myself. Big enough that somebody might build an entire company around collecting it.</p>
+<p>Two percent.</p>
+
+<p>While developing <a href="https://crazyagent.ai">Crazy Agent</a>, I’ve kept coming back to a fairly basic problem. Every time someone asks an agent to do something, running the model costs money. If I charge $20 a month, a lot of people won’t try it. If I make it free, I still get the bill.</p>
+
+<p>So who else would be willing to pay?</p>
+
+<h2 id="advertising">Where does the advertising money go?</h2>
+
+<p>Usually, if I’m looking for running shoes, I’ll search Google, open a few stores and watch some guy on YouTube bend a shoe in half to demonstrate something about the sole. A shoe company can pay to show up in the search results, sponsor the video or put the pair I looked at back in front of me two days later.</p>
+
+<p>Now suppose I already know which pair I want. I ask my agent to reorder it. The first thing I see is the receipt.</p>
+
+<figure class="plate tp" id="ad-route">
+<figcaption><small>02 &nbsp; / &nbsp; Follow the money</small><b>Who gets paid to influence the order?</b>Switch who picks the store. The shoes still cost $120.</figcaption>
+<div class="choices"><button aria-pressed="true">I shop</button><button aria-pressed="false">My agent shops</button></div>
+<div id="shop-path"></div>
+<div class="money"><span>Store</span><i aria-hidden="true"></i><strong>Ad platform</strong></div>
+<output aria-live="polite"></output>
+</figure>
+
+<p>That’s the shift I’m betting on. If I’m the one deciding where to shop, the retailer has a reason to pay an advertising company to influence me. If my agent is picking the store, the retailer has a reason to pay the AI company to influence that choice instead.</p>
+
+<p>There’s still a good reason to sponsor the guy bending the shoe. He might be the reason I want that particular pair in the first place. But the store that gets my $120 could be decided by an auction I never see.</p>
 
 <h2>The part I’d happily give away</h2>
 
-<p>While developing <a href="https://crazyagent.ai">Crazy Agent</a>, my browser agent, I’ve spent a lot of time thinking about the difference between asking a computer a question and letting it do something for me.</p>
+<p>Of course, for any of this to work, I have to trust the agent enough to let it spend my money. I think that starts with something much more boring.</p>
 
 <p>Take a trip to CES, the big tech show in Las Vegas. Say I’m trying to line up meetings with a bunch of companies. One wants to send me gear. Another wants to talk about a sponsorship. A third asks if I’m free at 2:30 on Thursday.</p>
 
@@ -45,7 +67,7 @@
 <p>And that’s how I go from “I’d never let an AI read my inbox” to “Can you check the other thread, too?”</p>
 
 <figure class="plate tp" id="inbox">
-<figcaption><small>02 &nbsp; / &nbsp; The trade</small><b>How much of your week would you hand over?</b>Try delegating a few jobs from an imagined 40-hour week. You still have to review the work.</figcaption>
+<figcaption><small>03 &nbsp; / &nbsp; The trade</small><b>How much of your week would you hand over?</b>Try delegating a few jobs from an imagined 40-hour week. You still have to review the work.</figcaption>
 <div class="tp-jobs">
 <button aria-pressed="false" data-hours="10" data-review="1.5"><span>Sort incoming offers<small>Inbox</small></span><strong>10 h</strong></button>
 <button aria-pressed="false" data-hours="8" data-review="1"><span>Update the sponsor list<small>Files and spreadsheets</small></span><strong>8 h</strong></button>
@@ -66,7 +88,7 @@
 <p>That’s the part I’d worry about if I were competing with Google, Apple or Microsoft. They already make the software where a lot of these decisions start. Even if my agent can work out the perfect time for that meeting, it still needs a way to put it on your calendar.</p>
 
 <figure class="plate tp" id="doors">
-<figcaption><small>03 &nbsp; / &nbsp; The default</small><b>Same intelligence, different access</b>Imagine you run the platform. Switch on a rule to see how it affects an outside agent.</figcaption>
+<figcaption><small>04 &nbsp; / &nbsp; The default</small><b>Same intelligence, different access</b>Imagine you run the platform. Switch on a rule to see how it affects an outside agent.</figcaption>
 <div class="tp-rules">
 <button aria-pressed="false">Make your agent the default</button>
 <button aria-pressed="false">Charge outsiders for calendar access</button>
@@ -85,19 +107,28 @@
 
 <p>Now add groceries, a birthday present, a replacement laptop charger and the hotel room for that trip. If I route $250 a month through the agent and the stores pay it two percent, there’s the five dollars.</p>
 
+<p>There’s a catch in that calculation. The agent also costs money to run for the person who spends all day using it to write emails and never buys a thing.</p>
+
 <figure class="plate tp" id="scale">
-<figcaption><small>04 &nbsp; / &nbsp; The arithmetic</small><b>Build a $5 subscription</b>Try changing how much you spend through the agent and how many people use it to shop.</figcaption>
+<figcaption><small>05 &nbsp; / &nbsp; The arithmetic</small><b>Can the store cover the bill?</b>Model 100 million users. Every user costs money to serve. Only shoppers generate commissions. All figures are hypothetical.</figcaption>
 <label class="tp-line" for="spending">Monthly spending per buyer<strong>$250</strong></label>
 <input type="range" id="spending" min="0" max="1000" step="25" value="250">
-<label class="tp-line" for="buyers">Buyers out of 100 million users<strong>100 million</strong></label>
+<label class="tp-line" for="buyers">People who shop with the agent<strong>100 million</strong></label>
 <input type="range" id="buyers" min="0" max="100" value="100">
-<div class="tp-pair"><div>Per buyer each month<strong>$5.00</strong></div><div>Annual commissions<strong>$6 billion</strong></div></div>
+<label class="tp-line" for="rate">Commission per sale<strong>2%</strong></label>
+<input type="range" id="rate" min="0" max="5" step=".25" value="2">
+<label class="tp-line" for="cost">Monthly cost per user<strong>$5</strong></label>
+<input type="range" id="cost" min="0" max="20" step=".5" value="5">
+<div class="tp-ticket"><div class="tp-line">Commission per buyer / month<strong></strong></div><div class="tp-line">Annual commissions<strong></strong></div><div class="tp-line">Annual operating cost<strong></strong></div><div class="tp-line tp-total">Annual balance<strong></strong></div></div>
 <output aria-live="polite"></output>
+<div class="actions"><button class="action">Reset assumptions</button></div>
 </figure>
 
-<p>Getting to $6 billion a year at $250 a month takes a pretty generous assumption. Every single one of those 100 million users has to shop through the agent. Plenty of people might happily let it draft an email and draw the line at handing over their card.</p>
+<p>With the starting numbers, I get $6 billion a year in commissions and spend every dollar of it running the agent. That assumes all 100 million users shop through it.</p>
 
-<p>Even if only one in ten shops through it, at the same $250 a month that’s $600 million a year in commissions. How much of that survives the cost of running the agent is a separate question.</p>
+<p>Now move the buyer count down to 10 million. I’m still paying to serve 100 million people. The stores cover $600 million of a $6 billion bill.</p>
+
+<p>If I’m running that company, I suddenly have a very good reason to get you to buy more things through my agent.</p>
 
 <h2>What if I do care?</h2>
 
@@ -115,26 +146,26 @@
 
 <p>That’s what I’d want to know about a shopping agent. If a store pays it to win my order, who’s paying it to point out the reason I might want to shop somewhere else?</p>
 
-<h2>The part I can’t quite reconcile</h2>
+<h2>What’s the commission on a repair?</h2>
+
+<p>Say my laptop stops charging. A replacement costs $1,500. At two percent, that’s $30 for the company running my agent. If it tells me to borrow a friend’s charger first and that solves the problem, the company earns nothing from the sale.</p>
+
+<p>As a user, I’d be thrilled if my agent saved me $1,500. On the spreadsheet I just built, that would look exactly like a month in which I never used the product.</p>
 
 <figure class="plate tp" id="split">
-<figcaption><small>05 &nbsp; / &nbsp; A day with an agent</small><b>Would you keep it?</b>Follow the same person through a hypothetical day.</figcaption>
+<figcaption><small>06 &nbsp; / &nbsp; A day with an agent</small><b>Would you keep it?</b>Follow the same person through a hypothetical day.</figcaption>
 <div class="choices"><button aria-pressed="true">9 am</button><button aria-pressed="false">12:30 pm</button><button aria-pressed="false">5 pm</button><button aria-pressed="false">9 pm</button></div>
 <output aria-live="polite"></output>
 </figure>
 
-<p>I can see myself being furious about that nine-dollar return fee and still asking the very same agent to get me out of paying it.</p>
+<p>I can see myself being furious about the nine-dollar return fee and still asking the same agent to get me out of paying it.</p>
 
-<p>It’s easy to hate what AI is doing to the world right up until it clears your inbox.</p>
+<p>Here’s the test I’d want to run on a shopping agent. Give it the same two offers twice. On the second run, swap the commissions. If it picks a different store, I’d like to know that before I hand it my card.</p>
 
-<p>That’s why I think we could see a major protest against AI in 2027 even as daily use takes off. People can have good reasons to worry about their jobs, their privacy and who gets to influence what they buy. They can also have a train to catch and six unread emails about a meeting that got moved again.</p>
+<p>Retailers have been paying for a chance to influence my decisions for years. I don’t see why they’d stop spending that money just because I handed the decision to somebody else.</p>
 
-<p>I can picture someone on the way to that protest pulling out their phone to ask their agent which train to take.</p>
-
-<p>And if the agent gives them two equally good routes?</p>
-
-<p class="closing">I don’t care. Pick one.</p>
+<p class="closing">The next customer a store has to convince might be my agent.</p>
 
 <details class="sources"><summary>Assumptions and calculations</summary>
 <p>The stores, bids, platform rules and schedule are hypothetical. The five jobs add up to 40 hours of manual work or six hours of review in this example. The controls only change the illustration.</p>
-<p>The commission model assumes a flat 2% on completed purchases. Annual commissions equal monthly spending per buyer × 0.02 × 12 × buyers. The buyer count is adjustable because daily use and monthly shopping are different measures. The adoption and protest predictions are my own.</p></details>
+<p>Annual commissions equal monthly spending per buyer × commission rate × 12 × buyers. Annual costs equal monthly cost per user × 12 × 100 million users. The balance excludes other revenue and expenses. These are scenarios, not Crazy Agent’s actual costs, pricing or commercial arrangements. The adoption forecast is my own.</p></details>

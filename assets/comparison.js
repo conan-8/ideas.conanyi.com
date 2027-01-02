@@ -116,3 +116,44 @@ routeButton.onclick = () => {
   const moving = route.classList.toggle('started')
   routeButton.textContent = moving ? 'Reset robot' : 'Start the match'
 }
+
+{
+  const root=document.querySelector('#radar')
+  const svg=root.querySelector('svg')
+  const keys=[...root.querySelectorAll('button')]
+  const context=root.querySelector('input')
+  const labels=['Torque math','Code','Rules','Parts on hand','Field tests','Design options']
+  const colors=['var(--human)','var(--machine)','var(--team)']
+  const grid=root.querySelector('tbody')
+  const point=(i,v)=>{
+    const a=i*Math.PI/3
+    return [210+Math.sin(a)*v*24,171-Math.cos(a)*v*24]
+  }
+  const shape=values=>values.map((v,i)=>point(i,v).join(',')).join(' ')
+  const lines=[1,2,3,4,5].map(n=>'<polygon points="'+shape(labels.map(()=>n))+'" fill="none" stroke="var(--line)"/>').join('')+
+    labels.map((label,i)=>{
+      const [x,y]=point(i,5)
+      const [cx,cy]=point(i,6.1)
+      const offset=[0,-12,12,0,12,-12][i]
+      return '<path d="M210 171L'+x+' '+y+'" stroke="var(--line)"/><text x="'+cx+'" y="'+(cy+5+offset)+'" text-anchor="middle" fill="currentColor">'+label+'</text>'
+    }).join('')
+  function drawRadar(){
+    const scores=[[3,3,4,5,5,3],context.checked?[5,5,4,4,2,5]:[5,5,1,1,1,4],context.checked?[5,4,5,5,4,5]:[5,4,4,4,4,4]]
+    const visible=keys.map(k=>k.getAttribute('aria-pressed')==='true')
+    const legend=keys.filter((k,i)=>visible[i]).map(k=>k.textContent)
+    svg.innerHTML=lines+scores.map((row,i)=>visible[i]?'<g fill="'+colors[i]+'"><polygon fill-opacity=".12" stroke="'+colors[i]+'" stroke-width="2.7" stroke-dasharray="'+['7 4','none','2 3'][i]+'" points="'+shape(row)+'"/>'+row.map((v,k)=>{
+      const [x,y]=point(k,v)
+      return '<circle cx="'+x+'" cy="'+y+'" r="4"/>'
+    }).join('')+'</g>':'').join('')
+    grid.innerHTML=labels.map((label,i)=>'<tr><th scope="row">'+label+'</th>'+scores.map(row=>'<td>'+row[i]+'</td>').join('')+'</tr>').join('')
+    root.querySelector('output').textContent='Showing '+legend.join(' / ')+'. '+(context.checked?'The AI can now check the parts list and rules. It still can’t run a new test on the field.':'The AI only has the drawing and motor specs. The human has access to the robot and the field.')
+  }
+  keys.forEach(key=>key.onclick=()=>{
+    const on=key.getAttribute('aria-pressed')==='true'
+    if(on && keys.filter(b=>b.getAttribute('aria-pressed')==='true').length===1)return
+    key.setAttribute('aria-pressed',!on)
+    drawRadar()
+  })
+  context.onchange=()=>{keys[1].setAttribute('aria-pressed','true');drawRadar()}
+  drawRadar()
+}
