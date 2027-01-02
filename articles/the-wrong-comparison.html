@@ -1,10 +1,12 @@
-<p class="lead">I can make a pretty convincing case that AI makes me a better engineer. I’m a little less comfortable trying to prove that I make the AI a better engineer.</p>
+<p class="lead">I’d let an AI write the code that turns a robot 90 degrees. I’d still put the robot on the floor to see how far it actually turns.</p>
 
-<p>Every time I see a headline about AI beating a human at something, I have the same objection. Why does the person have to work alone? If I’m sitting at my laptop trying to figure out why a robot won’t turn, of course I’m going to use the AI.</p>
+<p>For one thing, the AI has no idea how much our wheels slip on that particular floor. Neither do I until we run it.</p>
 
-<p>So suppose we try the same 100 engineering problems three ways. I try them on my own, I try them with AI, and the AI tries them on its own.</p>
+<p>That’s why I have a hard time answering a question like “Is AI good at robotics?” I can give it the wheel diameter and the distance between the wheels and ask it to calculate how far each wheel should travel. Predicting where the robot will actually stop takes data from the field.</p>
 
-<p>If I want to know whether I should use AI, I compare the first two scores. If I want to know whether the AI could use <em>my</em> help, I have to compare the last two.</p>
+<p>When I’m trying to figure out where AI is useful, I want to see the same task done three ways. I do it alone, the AI does it alone, and we do it together.</p>
+
+<p>Say we try that on 100 engineering problems. Here’s what I could easily miss if I only compared my own work before and after I started using AI.</p>
 
 <figure class="plate wc" id="missing-bar">
 <figcaption><small>01 &nbsp; / &nbsp; The missing comparison</small><b>Did I help?</b>Correct answers out of 100. The scores are made up.</figcaption>
@@ -17,27 +19,19 @@
 <output aria-live="polite">With AI, I got 22 more tasks right.</output>
 </figure>
 
-<p>Going from 62 on my own to 84 with AI is the kind of result I’d put in a presentation. I’d probably make the orange bar animate on the way in.</p>
+<p>I went from 62 correct answers to 84. If I’m deciding whether to use AI, that’s a pretty good reason to keep using it. But the AI got 91 right on its own.</p>
 
-<p>Then someone in the audience asks how many the AI got right on its own.</p>
-
-<p>In this example, 91. I got 22 more problems right by bringing AI onto my team. The AI got seven fewer by bringing me onto its team.</p>
-
-<p>That last number is the one I’d want to spend the rest of the afternoon figuring out.</p>
-
-<p class="takeaway">What actually gets better <em>because I’m there?</em></p>
+<p>Now I’d want to pull up the individual problems. Which answers did I correct? Which ones were fine until I got involved? The scores give me the difference, but they don’t tell me what I should do differently next time.</p>
 
 <h2 id="starting-square">The starting square</h2>
 
-<p>Imagine we’re at a robotics competition. Our robot has to face the scoring area on its right before it can shoot a ball. I’ve programmed it to turn 90 degrees as soon as the buzzer goes off.</p>
+<p>Let’s say we’re at a robotics competition. Our robot starts in an 18-inch square marked out with tape. The rule is that the entire robot has to fit inside the square when the match starts.</p>
 
-<p>There’s an 18-inch square marked out in tape on the field. The rule says our entire robot has to fit inside it <em>at the start of the match</em>. Our robot is 16 inches long and 9 inches wide, so we’ve got room to spare.</p>
+<p>Our robot is 16 inches long and 9 inches wide. The goal is off to our right, so I’ve programmed the robot to turn 90 degrees as soon as the buzzer goes off and then shoot a ball.</p>
 
-<p>As I’m sketching out that first turn on my laptop, I start worrying about whether the corners will swing over the tape. Halfway through looks like the tightest squeeze, so I ask the AI how much room we need at 45 degrees.</p>
+<p>I’m looking at the drawing and wondering whether the corners will cross the tape during the turn. I figure the tightest point is probably halfway through, so I ask the AI how much space the robot takes up at 45 degrees.</p>
 
-<p>It gives me the right answer. About 17.68 inches. I’ve got 18, so I’m feeling pretty good about this.</p>
-
-<p>Try turning it.</p>
+<p>It works out to 17.68 inches in both directions. That leaves about a sixth of an inch on either side. Try dragging the slider back from 45 degrees toward zero.</p>
 
 <figure class="plate wc" id="turn">
 <figcaption><small>02 &nbsp; / &nbsp; On the workbench</small><b>Can it turn without crossing the tape?</b>Drag the slider through the whole turn. The dotted square is 18 inches across.</figcaption>
@@ -72,19 +66,17 @@
 <details><summary>Show the geometry</summary><p>A corner is half a diagonal away from the center. At the widest point, two opposite corners line up horizontally. That makes the required width √(16² + 9²), about 18.36 inches. This illustration treats the entire rectangle, including the corners, as solid and ignores mechanical tolerances.</p></details>
 </figure>
 
-<p>At about 29 degrees, two opposite corners line up perfectly with each other from left to right. For an instant the robot is as wide as its entire diagonal. That’s 18.36 inches. A little less than a fifth of an inch sticks out on each side.</p>
+<p>At about 29 degrees, two opposite corners line up horizontally. The robot is now as wide as its diagonal, which is 18.36 inches. Both corners stick out.</p>
 
-<p>I like to imagine explaining to my teammates that the robot will fit beautifully at 45 degrees if we can just get it through 29.</p>
+<p>The answer I got for 45 degrees was correct. I could’ve checked the math ten times and still missed the problem because I was the one who’d assumed 45 degrees was the worst case.</p>
 
-<p>I could spend ten minutes checking the AI’s math by hand and still miss the problem. I’m the one who told it to check 45 degrees. If I’d asked it to check the whole turn, it might have caught the problem right away.</p>
+<p>I could’ve given the AI the dimensions and asked it to find the maximum width over the whole turn. My attempt to simplify the problem actually made the answer less useful.</p>
 
-<h2>Why are we turning in there?</h2>
+<p>Now let’s say I’m trying to figure out how much of the frame we can cut off without moving the motors. A teammate looks at the field and asks, <em>“Why are we turning inside the square?”</em></p>
 
-<p>So now I’m at the workbench with a teammate, trying to figure out how much of the frame we can cut off without having to move the motors. He looks over at the field.</p>
+<p>I go back to the rulebook. It says we have to fit inside the square <em>at the start of the match</em>. I’m the one who added the requirement that we stay inside it while turning.</p>
 
-<p><em>“Can’t we just drive out of the square first?”</em></p>
-
-<p>I read the rule again. We only have to fit inside the square at the start. Somehow I’ve spent the last ten minutes treating a strip of tape like a brick wall. We can drive straight out, turn in open space and take the shot from there.</p>
+<p>There’s enough open space in front of us to drive out first. We can turn there and adjust the shot for the new position.</p>
 
 <div class="route" id="route">
 <svg viewBox="0 0 510 238" role="img" aria-label="The robot starts inside the taped square, drives straight out, then turns right in open space.">
@@ -101,41 +93,39 @@
 
 <p>We’ve just saved ourselves an afternoon of trying to shave half an inch off a perfectly good robot.</p>
 
-<p>What I like about my teammate’s question is that he could’ve asked it without knowing a single thing about trigonometry. He looked up from the drawing long enough to see all that empty floor.</p>
+<p>When I’m building something, I can walk over to the field, read the rules, ask the person who designed the intake why it sticks out that far and find out which parts we’ve already cut. The AI can use that information too. All I’d given it was a rectangle and an angle.</p>
 
-<p>When I’m building something, I get to walk over to the field, read the rules, ask the person who designed the intake why it sticks out that far, and find out which parts we already cut. The AI can reason about any of that if I give it the chance. In this case, all I gave it was a rectangle and an angle.</p>
+<p>The next thing I’d ask it for is a few possible starting routes. Then I’d run each one on the actual field and measure how often we make the shot. I’d take a slightly slower route that scores nine times out of ten over a faster one that scores half the time.</p>
 
-<h2 id="working-together">Does working together beat the AI alone?</h2>
+<p class="takeaway">I asked how much room we needed to turn. What I wanted to know was <em>how to score.</em></p>
 
-<p>I made up the scores at the beginning. But researchers at MIT went looking for experiments that had actually run the comparison all three ways. They found <a href="https://www.nature.com/articles/s41562-024-02024-1">106 studies</a> where they could compare people alone, AI alone and people working with AI on the same task.</p>
+<h2 id="working-together">Where does AI actually help?</h2>
 
-<p>On average, adding AI helped people. But when the researchers compared the team with the stronger solo performer on each task, the team came out behind overall.</p>
+<p>The numbers in the first graph are made up. A team at MIT found <a href="https://www.nature.com/articles/s41562-024-02024-1">106 studies</a> that ran the same three-way comparison with real tasks. Each study tested people working alone, AI working alone and people working with AI.</p>
 
-<p>The kind of work mattered. Teams fared better on creative tasks than on decisions. That makes sense to me at the workbench. If I ask for ten ways to redesign the frame, I can throw nine away. If I’m deciding whether to cut the metal, I get one shot at being right.</p>
+<p>Across those studies, people generally did better with AI than they did on their own. When the researchers compared the team with whoever did better alone on each task, the team fell short on average.</p>
 
-<p>So how good are we at guessing when to bring AI in? In a separate experiment, consultants got two very different kinds of assignments. Here’s what I’d have liked to predict before seeing the results.</p>
+<p>What interests me more is how much the results varied by task. The combination worked better for creating things than for making decisions. If I ask for ten ways to mount a motor, one good idea might justify the whole exercise. If I ask which mounting holes to drill, I need that particular answer to be right.</p>
+
+<p>In a separate experiment, 758 consultants at Boston Consulting Group worked on two types of assignments. Some had access to GPT-4 and others didn’t. See if you can predict where it helped.</p>
 
 <figure class="plate wc" id="judgment">
-<figcaption><small>03 &nbsp; / &nbsp; The consulting experiment</small><b>Would you give them AI?</b>Researchers worked with 758 consultants at Boston Consulting Group. Predict what happened on each kind of assignment.</figcaption>
+<figcaption><small>03 &nbsp; / &nbsp; The consulting experiment</small><b>What changed with AI?</b>Choose an answer for each assignment.</figcaption>
 <div id="case-name"></div>
 <div class="choices"><button>It helped</button><button>It hurt</button></div>
 <output aria-live="polite"></output>
 <button class="action" hidden>Next assignment</button>
 </figure>
 
-<p>In that <a href="https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle">consulting experiment</a>, the researchers compared people working alone with people using GPT-4. That tells me when the consultants benefited from having the AI around. To find out whether the AI benefited from having the consultants around, I’d also want to see how it did on those assignments by itself.</p>
+<p>In the <a href="https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle">consulting experiment</a>, people with AI finished the product design work faster. On the business decision, people with AI were more likely to get the answer wrong. Same model, different assignments. A single score for “consulting” would hide the part I’d actually use to decide when to open the tool.</p>
 
-<p>That’s the score I keep forgetting to ask for.</p>
+<h2>Where I’d put the check</h2>
 
-<h2>What would you catch?</h2>
+<p>I run into a smaller version of this building a browser agent. Say I ask it to put a meeting on my calendar. I’d happily let it find the date, fill out the form and send the invitation. If I have to sit there watching it click every button, I’ve basically invented a slower way to use my calendar.</p>
 
-<p>I’ve been thinking about this while building a browser agent. Say I ask it to add a meeting to my calendar. It opens the page, types everything into the right boxes, hits Save and tells me it’s done.</p>
+<p>But suppose the email says “let’s do three.” I’m in Toronto. The other person is in Vancouver. Whose three?</p>
 
-<p>If I sit there watching it click every button, I’ve basically invented a slower way to use my calendar.</p>
-
-<p>But I might know that the person who sent the invitation lives in Vancouver and I’m in Toronto. When they wrote “let’s do three,” whose three did they mean?</p>
-
-<p>That’s where I’d spend my attention. Once we figure it out, I’d want the agent to flag ambiguous time zones next time. I’d be pretty happy if I never had to catch that particular mistake again.</p>
+<p>The agent can do the time conversion perfectly and still put the meeting three hours off. I want it to stop once, ask which time zone we meant and handle the rest.</p>
 
 <figure class="plate wc" id="fields">
 <figcaption><small>04 &nbsp; / &nbsp; Try the comparison</small><b>What do you know that the model doesn’t?</b>Choose a project. See how one missing detail changes the assignment.</figcaption>
@@ -144,25 +134,17 @@
 <button class="action">Reveal the missing detail</button>
 </figure>
 
-<h2>The part I’d keep</h2>
+<h2>What I’d test next</h2>
 
-<p>I’m still bothered by the way we talk about AI replacing people. If I want to know whether I should use a tool, I absolutely care about the jump from 62 to 84. That’s 22 more tasks done right.</p>
+<p>Suppose I’m testing that calendar agent on 100 emails. I’d keep the three scores from the opening graph, but I’d also keep a list of every invitation we got wrong.</p>
 
-<p>If I’m asking why somebody should hire me to do those things, I have to look at the 91, too.</p>
+<p>If most of the mistakes involve time zones, I can change one thing. Whenever the participants are in different time zones and the email doesn’t specify one, the agent asks before it sends the invite.</p>
 
-<p>There’s a version of that thought that used to scare me. Why bother learning the geometry if a model can work it out in seconds?</p>
+<p>Then I’d try it on a fresh set of emails and count two things. How many meetings ended up at the right time? How often did I have to interrupt what I was doing to answer a question?</p>
 
-<p>Well, knowing a little geometry is what makes me suspicious of the 45-degree answer. It’s what makes me want to grab a ruler. And once I can get the calculation done in seconds, I can afford to try five different designs before I have to cut anything.</p>
+<p>That second number matters to me. I could make the agent ask me to confirm every field on every invitation. At some point I’d just open the calendar myself.</p>
 
-<p>That’s the part I’m excited about. I can spend a lot more of the afternoon finding out which of my ideas actually works.</p>
-
-<p>Take something you’re actually working on. Give the model the whole problem and save its first attempt. Then work on it together. Put both versions in front of somebody who’ll have to live with the result, without telling them which one you helped with.</p>
-
-<p>If they pick yours, ask them why. If they pick the other one, I’d want to know that even more.</p>
-
-<p>And if the two of you are still arguing about whether the robot fits, cut a 16-by-9 rectangle out of cardboard. Tape a square on the floor.</p>
-
-<p class="closing">Turn it.</p>
+<p class="closing">If I get one question from the agent, I want it to be “Three in Toronto or three in Vancouver?”</p>
 
 <details class="sources"><summary>Research and assumptions</summary>
 <p>The opening scores are fictional. The competition and its starting rule are hypothetical, as are the examples in the last exercise. The interactive turn models a rigid rectangle rotating around its center.</p>
